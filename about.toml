@@ -1,0 +1,24 @@
+# `cargo about generate --locked --workspace --target x86_64-unknown-linux-gnu --target aarch64-apple-darwin about.hbs -o THIRD_PARTY_NOTICES.txt` writes the
+# licence text of dependencies of both Code Belt and its installer. It refuses a licence that this list lacks.
+accepted = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "CDLA-Permissive-2.0",
+    "ISC",
+    "Unicode-3.0",
+    "Zlib",
+]
+ignore-build-dependencies = true
+ignore-dev-dependencies = true
+
+# Its LICENSE holds the short notice of Apache-2.0, which the scan does not recognise.
+[cfg_block.clarify]
+license = "Apache-2.0"
+
+[[cfg_block.clarify.files]]
+path = "LICENSE"
+license = "Apache-2.0"
+checksum = "408bbc4d10bdf74d8c9b74b64ea4910603257e24133da18edc4d16198e3b4010"

@@ -1,0 +1,17 @@
+{
+  "probe": "type-safety",
+  "note": "Written by hand: each crossing is the first character of its expression, counted in the source text. The last line calls json with an argument, which is not a crossing.",
+  "examined": ["src/read.ts"],
+  "limits": [],
+  "sites": [
+    {"file": "src/read.ts", "line": 1, "column": 14, "class": "unchecked", "source": "json_parse"},
+    {"file": "src/read.ts", "line": 3, "column": 14, "class": "asserted", "source": "json_parse"},
+    {"file": "src/read.ts", "line": 5, "column": 22, "class": "unchecked", "source": "response_json"},
+    {"file": "src/read.ts", "line": 8, "column": 14, "class": "unchecked", "source": "environment_variable"}
+  ],
+  "gaps": [
+    {"kind": "unclassified", "file": "src/read.ts", "at": [{"line": 2, "column": 29}], "reason": "the validator call is known only by its method name; runtime validation is not qualified"},
+    {"kind": "unclassified", "file": "src/read.ts", "at": [{"line": 6, "column": 29}], "reason": "the validator call is known only by its method name; runtime validation is not qualified"},
+    {"kind": "unclassified", "file": "src/read.ts", "at": [{"line": 9, "column": 30}], "reason": "the validator call is known only by its method name; runtime validation is not qualified"}
+  ]
+}

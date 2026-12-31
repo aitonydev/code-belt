@@ -1,0 +1,80 @@
+[
+  [
+    {
+      "kind": "workspace_not_read",
+      "reason": "No such file or directory (os error 2)"
+    },
+    "the workspace could not be read: No such file or directory (os error 2)"
+  ],
+  [
+    {
+      "kind": "target_file_not_read",
+      "file": "src/gone.ts",
+      "reason": "No such file or directory (os error 2)"
+    },
+    "src/gone.ts could not be read: No such file or directory (os error 2)"
+  ],
+  [
+    {
+      "kind": "symbol_not_found",
+      "file": "src/mail.ts",
+      "name": [
+        "Mailer",
+        "sendAll"
+      ]
+    },
+    "src/mail.ts declares no symbol Mailer.sendAll"
+  ],
+  [
+    {
+      "kind": "target_ambiguous",
+      "declarations": [
+        {
+          "file": "src/mail.ts",
+          "start": {
+            "line": 4,
+            "column": 10
+          },
+          "end": {
+            "line": 4,
+            "column": 14
+          }
+        },
+        {
+          "file": "src/mail.ts",
+          "start": {
+            "line": 19,
+            "column": 12
+          },
+          "end": {
+            "line": 19,
+            "column": 16
+          }
+        }
+      ]
+    },
+    "the name is declared more than once, at lines 4, 19; ask again with one of these lines"
+  ],
+  [
+    {
+      "kind": "no_provider_for_file",
+      "file": "styles/site.css"
+    },
+    "Code Belt has no language provider for styles/site.css"
+  ],
+  [
+    {
+      "kind": "snapshot_changed",
+      "file": "src/mail.ts"
+    },
+    "src/mail.ts changed after Code Belt last read or wrote it"
+  ],
+  [
+    {
+      "kind": "provider_failed",
+      "stage": "request",
+      "detail": "the server exited with status 1"
+    },
+    "the language provider did not answer a request: the server exited with status 1"
+  ]
+]

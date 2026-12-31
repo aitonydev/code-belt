@@ -1,0 +1,10 @@
+{
+  "name": "mono",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "adt": {
+    "javascript-because": "This folder is a test fixture. Carto must answer for a plain JavaScript file that is type-checked, so one file here is JavaScript on purpose."
+  }
+}

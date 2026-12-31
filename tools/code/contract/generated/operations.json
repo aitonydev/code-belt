@@ -1,0 +1,633 @@
+{
+  "description": {
+    "section": "evidence",
+    "type": "DescribeAnswer"
+  },
+  "exitCodes": {
+    "answered": [
+      0,
+      1
+    ],
+    "cancelled": [
+      130
+    ],
+    "incomplete": [
+      2
+    ],
+    "protocol_error": [
+      64
+    ],
+    "refused": [
+      3
+    ],
+    "unavailable": [
+      4
+    ]
+  },
+  "identity": "ait.contract/1:2419cd87998092e91b61896bee0db58e266affdf7f780298520818741d6e1413",
+  "operations": [
+    {
+      "command": "code-belt refs",
+      "destructive": false,
+      "effect": "read",
+      "endings": [
+        "answered",
+        "incomplete",
+        "refused",
+        "cancelled",
+        "unavailable"
+      ],
+      "hostOptions": [
+        {
+          "name": "sessions",
+          "values": [
+            "call",
+            "kept"
+          ]
+        }
+      ],
+      "idempotent": true,
+      "key": "refs",
+      "openWorld": false,
+      "outcome": "RefsOutcome",
+      "previewed": false,
+      "reply": "RefsReply",
+      "request": "Refs",
+      "summary": "What refers to a symbol."
+    },
+    {
+      "command": "code-belt can-delete-many",
+      "destructive": false,
+      "effect": "read",
+      "endings": [
+        "answered",
+        "incomplete",
+        "refused",
+        "cancelled",
+        "unavailable"
+      ],
+      "hostOptions": [
+        {
+          "name": "sessions",
+          "values": [
+            "call",
+            "kept"
+          ]
+        }
+      ],
+      "idempotent": true,
+      "key": "can-delete-many",
+      "openWorld": false,
+      "outcome": "CanDeleteManyOutcome",
+      "previewed": false,
+      "reply": "CanDeleteManyReply",
+      "request": "CanDeleteMany",
+      "summary": "Can each of several symbols, files or anchors be deleted?"
+    },
+    {
+      "command": "code-belt find",
+      "destructive": false,
+      "effect": "read",
+      "endings": [
+        "answered",
+        "incomplete",
+        "refused",
+        "cancelled",
+        "unavailable"
+      ],
+      "hostOptions": [
+        {
+          "name": "sessions",
+          "values": [
+            "call",
+            "kept"
+          ]
+        }
+      ],
+      "idempotent": true,
+      "key": "find",
+      "openWorld": false,
+      "outcome": "FindOutcome",
+      "previewed": false,
+      "reply": "FindReply",
+      "request": "Find",
+      "summary": "Where a name is declared in the workspace, or what the identifier at a place refers to."
+    },
+    {
+      "command": "code-belt show",
+      "destructive": false,
+      "effect": "read",
+      "endings": [
+        "answered",
+        "incomplete",
+        "refused",
+        "cancelled",
+        "unavailable"
+      ],
+      "hostOptions": [
+        {
+          "name": "sessions",
+          "values": [
+            "call",
+            "kept"
+          ]
+        }
+      ],
+      "idempotent": true,
+      "key": "show",
+      "openWorld": false,
+      "outcome": "ShowOutcome",
+      "previewed": false,
+      "reply": "ShowReply",
+      "request": "Show",
+      "summary": "What a symbol is, with its declarations and source text, what a file or folder holds, or what a snippet of source holds."
+    },
+    {
+      "command": "code-belt unused",
+      "destructive": false,
+      "effect": "read",
+      "endings": [
+        "answered",
+        "incomplete",
+        "refused",
+        "cancelled",
+        "unavailable"
+      ],
+      "hostOptions": [
+        {
+          "name": "sessions",
+          "values": [
+            "call",
+            "kept"
+          ]
+        }
+      ],
+      "idempotent": true,
+      "key": "unused",
+      "openWorld": false,
+      "outcome": "UnusedOutcome",
+      "previewed": false,
+      "reply": "UnusedReply",
+      "request": "Unused",
+      "summary": "Which declarations in a scope does nothing in the workspace refer to?"
+    },
+    {
+      "command": "code-belt change rename",
+      "destructive": true,
+      "effect": "local-write",
+      "endings": [
+        "answered",
+        "incomplete",
+        "refused",
+        "cancelled",
+        "unavailable"
+      ],
+      "hostOptions": [
+        {
+          "name": "sessions",
+          "values": [
+            "call",
+            "kept"
+          ]
+        }
+      ],
+      "idempotent": true,
+      "key": "change-rename",
+      "openWorld": false,
+      "outcome": "ChangeRenameOutcome",
+      "previewed": true,
+      "reply": "ChangeRenameReply",
+      "request": "ChangeRename",
+      "summary": "Rename a symbol everywhere the compiler resolves it: plan the edits, or apply and verify them."
+    },
+    {
+      "command": "code-belt change move",
+      "destructive": true,
+      "effect": "local-write",
+      "endings": [
+        "answered",
+        "incomplete",
+        "refused",
+        "cancelled",
+        "unavailable"
+      ],
+      "idempotent": true,
+      "key": "change-move",
+      "openWorld": false,
+      "outcome": "ChangeMoveOutcome",
+      "previewed": true,
+      "reply": "ChangeMoveReply",
+      "request": "ChangeMove",
+      "summary": "Plan a file move and its import repairs, or apply and verify them."
+    },
+    {
+      "command": "code-belt change apply",
+      "destructive": true,
+      "effect": "local-write",
+      "endings": [
+        "answered",
+        "incomplete",
+        "refused",
+        "cancelled",
+        "unavailable"
+      ],
+      "idempotent": true,
+      "key": "change-apply",
+      "openWorld": false,
+      "outcome": "ChangeApplyOutcome",
+      "previewed": false,
+      "reply": "ChangeApplyReply",
+      "request": "ChangeApply",
+      "summary": "Apply a plan from a change preview: refuse it if its files changed, then apply, verify and keep a recovery receipt."
+    },
+    {
+      "command": "code-belt change recover",
+      "destructive": true,
+      "effect": "local-write",
+      "endings": [
+        "answered",
+        "incomplete",
+        "refused",
+        "cancelled",
+        "unavailable"
+      ],
+      "idempotent": true,
+      "key": "change-recover",
+      "openWorld": false,
+      "outcome": "ChangeRecoverOutcome",
+      "previewed": false,
+      "reply": "ChangeRecoverReply",
+      "request": "ChangeRecover",
+      "summary": "Restore the prior presence, bytes and mode of each path in an applied change receipt. A path changed since refuses the whole recovery."
+    },
+    {
+      "command": "code-belt change replace",
+      "destructive": true,
+      "effect": "local-write",
+      "endings": [
+        "answered",
+        "incomplete",
+        "refused",
+        "cancelled",
+        "unavailable"
+      ],
+      "idempotent": false,
+      "key": "change-replace",
+      "openWorld": false,
+      "outcome": "ChangeReplaceOutcome",
+      "previewed": true,
+      "reply": "ChangeReplaceReply",
+      "request": "ChangeReplace",
+      "summary": "Replace one declaration by the new text, anchored to its syntax node and not to matching old text: plan the edit, or apply and verify it."
+    },
+    {
+      "command": "code-belt change batch",
+      "destructive": true,
+      "effect": "local-write",
+      "endings": [
+        "answered",
+        "incomplete",
+        "refused",
+        "cancelled",
+        "unavailable"
+      ],
+      "idempotent": false,
+      "key": "change-batch",
+      "openWorld": false,
+      "outcome": "ChangeBatchOutcome",
+      "previewed": true,
+      "reply": "ChangeBatchReply",
+      "request": "ChangeBatch",
+      "summary": "Make many edits in one call; one that cannot be planned stops them all: swap exact text in any file, replace or insert next to a declaration, create or delete a file; plan them, or apply and verify them."
+    },
+    {
+      "command": "code-belt change rewrite",
+      "destructive": true,
+      "effect": "local-write",
+      "endings": [
+        "answered",
+        "incomplete",
+        "refused",
+        "cancelled",
+        "unavailable"
+      ],
+      "idempotent": false,
+      "key": "change-rewrite",
+      "openWorld": false,
+      "outcome": "ChangeRewriteOutcome",
+      "previewed": true,
+      "reply": "ChangeRewriteReply",
+      "request": "ChangeRewrite",
+      "summary": "Rewrite every match of a structural pattern by a template: plan the edits, or apply and verify them."
+    },
+    {
+      "command": "code-belt change rewrite-file",
+      "destructive": true,
+      "effect": "local-write",
+      "endings": [
+        "answered",
+        "incomplete",
+        "refused",
+        "cancelled",
+        "unavailable"
+      ],
+      "idempotent": false,
+      "key": "change-rewrite-file",
+      "openWorld": false,
+      "outcome": "ChangeRewriteFileOutcome",
+      "previewed": true,
+      "reply": "ChangeRewriteFileReply",
+      "request": "ChangeRewriteFile",
+      "summary": "Plan or apply the ordered fixes of an ast-grep YAML rule file."
+    },
+    {
+      "command": "code-belt change list",
+      "destructive": false,
+      "effect": "read",
+      "endings": [
+        "answered",
+        "incomplete",
+        "refused",
+        "cancelled",
+        "unavailable"
+      ],
+      "idempotent": true,
+      "key": "change-list",
+      "openWorld": false,
+      "outcome": "ChangeActionListOutcome",
+      "previewed": false,
+      "reply": "ChangeActionListReply",
+      "request": "ChangeActionList",
+      "summary": "List the language provider's actions for a source span."
+    },
+    {
+      "command": "code-belt change action",
+      "destructive": true,
+      "effect": "local-write",
+      "endings": [
+        "answered",
+        "incomplete",
+        "refused",
+        "cancelled",
+        "unavailable"
+      ],
+      "idempotent": true,
+      "key": "change-action",
+      "openWorld": false,
+      "outcome": "ChangeActionOutcome",
+      "previewed": true,
+      "reply": "ChangeActionReply",
+      "request": "ChangeAction",
+      "summary": "Plan or apply one language-provider action for a source span."
+    },
+    {
+      "command": "code-belt change imports",
+      "destructive": true,
+      "effect": "local-write",
+      "endings": [
+        "answered",
+        "incomplete",
+        "refused",
+        "cancelled",
+        "unavailable"
+      ],
+      "idempotent": true,
+      "key": "change-imports",
+      "openWorld": false,
+      "outcome": "ChangeImportsOutcome",
+      "previewed": true,
+      "reply": "ChangeImportsReply",
+      "request": "ChangeImports",
+      "summary": "Organize and repair imports through the language provider."
+    },
+    {
+      "command": "code-belt change delete",
+      "destructive": true,
+      "effect": "local-write",
+      "endings": [
+        "answered",
+        "incomplete",
+        "refused",
+        "cancelled",
+        "unavailable"
+      ],
+      "idempotent": true,
+      "key": "change-delete",
+      "openWorld": false,
+      "outcome": "ChangeDeleteOutcome",
+      "previewed": true,
+      "reply": "ChangeDeleteReply",
+      "request": "ChangeDelete",
+      "summary": "Delete a symbol or file only when live can-delete evidence is complete and empty."
+    },
+    {
+      "command": "code-belt uses",
+      "destructive": false,
+      "effect": "read",
+      "endings": [
+        "answered",
+        "incomplete",
+        "refused",
+        "cancelled",
+        "unavailable"
+      ],
+      "hostOptions": [
+        {
+          "name": "sessions",
+          "values": [
+            "call",
+            "kept"
+          ]
+        }
+      ],
+      "idempotent": true,
+      "key": "uses",
+      "openWorld": false,
+      "outcome": "UsesOutcome",
+      "previewed": false,
+      "reply": "UsesReply",
+      "request": "Uses",
+      "summary": "What a symbol calls, reads and imports."
+    },
+    {
+      "command": "code-belt match",
+      "destructive": false,
+      "effect": "read",
+      "endings": [
+        "answered",
+        "incomplete",
+        "refused",
+        "cancelled",
+        "unavailable"
+      ],
+      "idempotent": true,
+      "key": "match",
+      "openWorld": false,
+      "outcome": "MatchOutcome",
+      "previewed": false,
+      "reply": "MatchReply",
+      "request": "Match",
+      "summary": "Where a structural pattern occurs in the workspace."
+    },
+    {
+      "command": "code-belt probe",
+      "destructive": false,
+      "effect": "read",
+      "endings": [
+        "answered",
+        "incomplete",
+        "refused",
+        "cancelled",
+        "unavailable"
+      ],
+      "hostOptions": [
+        {
+          "name": "sessions",
+          "values": [
+            "call",
+            "kept"
+          ]
+        }
+      ],
+      "idempotent": true,
+      "key": "probe",
+      "openWorld": false,
+      "outcome": "ProbeOutcome",
+      "previewed": false,
+      "reply": "ProbeReply",
+      "request": "Probe",
+      "summary": "Run a named probe over a scope: what its population says about the review question."
+    },
+    {
+      "command": "code-belt probe-runtime",
+      "destructive": false,
+      "effect": "read",
+      "endings": [
+        "answered",
+        "incomplete",
+        "refused",
+        "cancelled"
+      ],
+      "idempotent": true,
+      "key": "probe-runtime",
+      "openWorld": false,
+      "outcome": "ProbeRuntimeOutcome",
+      "previewed": false,
+      "reply": "ProbeRuntimeReply",
+      "request": "ProbeRuntime",
+      "summary": "Import or compare retained debugger runs without returning raw values."
+    },
+    {
+      "command": "code-belt reach",
+      "destructive": false,
+      "effect": "read",
+      "endings": [
+        "answered",
+        "incomplete",
+        "refused",
+        "cancelled",
+        "unavailable"
+      ],
+      "hostOptions": [
+        {
+          "name": "sessions",
+          "values": [
+            "call",
+            "kept"
+          ]
+        }
+      ],
+      "idempotent": true,
+      "key": "reach",
+      "openWorld": false,
+      "outcome": "ReachOutcome",
+      "previewed": false,
+      "reply": "ReachReply",
+      "request": "Reach",
+      "summary": "What a change set can affect and which tests reach it."
+    },
+    {
+      "command": "code-belt ask",
+      "destructive": false,
+      "effect": "read",
+      "endings": [
+        "answered",
+        "incomplete",
+        "refused",
+        "cancelled",
+        "unavailable"
+      ],
+      "exitCodes": {
+        "incomplete": [
+          2,
+          3,
+          4,
+          130
+        ]
+      },
+      "idempotent": true,
+      "key": "ask",
+      "openWorld": false,
+      "outcome": "AskOutcome",
+      "previewed": false,
+      "reply": "AskReply",
+      "request": "Ask",
+      "summary": "What are the answers to several read questions, asked in one call?"
+    },
+    {
+      "command": "code-belt session status",
+      "destructive": false,
+      "effect": "read",
+      "endings": [
+        "answered",
+        "unavailable"
+      ],
+      "idempotent": true,
+      "key": "session-status",
+      "openWorld": false,
+      "outcome": "SessionStatusOutcome",
+      "previewed": false,
+      "reply": "SessionStatusReply",
+      "request": "SessionStatus",
+      "summary": "Which kept servers of this machine run, and what limits does their keeper hold?"
+    },
+    {
+      "command": "code-belt session stop",
+      "destructive": false,
+      "effect": "local-write",
+      "endings": [
+        "answered",
+        "incomplete",
+        "refused",
+        "unavailable"
+      ],
+      "idempotent": true,
+      "key": "session-stop",
+      "openWorld": false,
+      "outcome": "SessionStopOutcome",
+      "previewed": false,
+      "reply": "SessionStopReply",
+      "request": "SessionStop",
+      "summary": "Ends the kept session for a workspace and reports its settlement."
+    },
+    {
+      "command": "code-belt setup",
+      "destructive": false,
+      "effect": "local-write",
+      "endings": [
+        "answered",
+        "refused"
+      ],
+      "idempotent": true,
+      "key": "setup",
+      "openWorld": false,
+      "outcome": "SetupOutcome",
+      "previewed": true,
+      "reply": "SetupReply",
+      "request": "Setup",
+      "summary": "What this project needs for Code Belt to answer about it, and the guidance for its agents, which --apply writes to AGENTS.md."
+    }
+  ],
+  "protocol": "ait.contract/1",
+  "tool": "code-belt"
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "carto.fixture-spec/1",
+  "about": "The fixture of the approved answer of 6 November 2026. Its sources are the fixture of the Carto rethink of 5 November, unchanged apart from the trailing markers `// @<kind>:<id>[=<alias>][#<n>]` that this repository's key needs. The leading markers `/*@name*/` are the original ones: TRUTH.json and the columns of approved-answer.txt rest on them. A leading marker that holds the word makeStore is an occurrence of the name in a comment, so the trailing markers say #2. cargo xtask fixture-key joins this file and the trailing markers into key.json.",
+  "symbols": [
+    {
+      "id": "M01",
+      "name": "makeStore",
+      "kind": "function",
+      "file": "packages/core/src/store.ts",
+      "construct": "named export; re-export from a barrel; import through a path alias; import under another name and a call through that name; a plain JavaScript file that is type-checked; a generated file; a test file that its project excludes; a project that the root does not reference (tools); a file that no project owns (scripts); the name as an object key; the name in a comment"
+    }
+  ],
+  "safeDelete": {
+    "cases": [
+      {
+        "ask": "packages/core/src/store.ts#makeStore",
+        "safe": false
+      }
+    ]
+  }
+}

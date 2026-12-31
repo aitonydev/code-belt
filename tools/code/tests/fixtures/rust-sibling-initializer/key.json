@@ -1,0 +1,17 @@
+{
+  "about": "Hand-checked calls of the sibling-initializer fixture. Every place was read from src/lib.rs, a line and a column from 1 (the file is ASCII, so a column is a byte). A call is named where its identifier starts; a declaration is where the name of the function starts. The constant LIMIT calls limit at 9:20 and the static SEED calls seed at 31:20: neither call belongs to run or to step_two, and no answer of those functions may list them. No Carto answer and no language server generated these expectations.",
+  "uses": {
+    "src/lib.rs#run": {
+      "calls": [
+        { "at": "src/lib.rs:24:5", "usage": "call", "spelling": "step_two", "names": ["step_two"], "declarations": ["src/lib.rs:19:8"], "alias": null, "external": false },
+        { "at": "src/lib.rs:24:14", "usage": "call", "spelling": "step_one", "names": ["step_one"], "declarations": ["src/lib.rs:11:8"], "alias": null, "external": false }
+      ]
+    },
+    "src/lib.rs#step_two": {
+      "calls": [
+        { "at": "src/lib.rs:20:5", "usage": "call", "spelling": "leaf", "names": ["leaf"], "declarations": ["src/lib.rs:15:8"], "alias": null, "external": false }
+      ]
+    },
+    "src/lib.rs#step_one": { "calls": [] }
+  }
+}

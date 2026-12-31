@@ -1,0 +1,50 @@
+{
+  "source": "pallets/flask",
+  "repository": "https://github.com/pallets/flask",
+  "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+  "license": "BSD-3-Clause",
+  "oracle": "Hand-read unique local Python declarations before querying Code; three keyed definition requests, not a reference or runtime Flask oracle",
+  "definitions": [
+    {
+      "at": "src/flask/app.py:39:22",
+      "file": "src/flask/helpers.py",
+      "line": 28
+    },
+    {
+      "at": "src/flask/app.py:723:30",
+      "file": "src/flask/helpers.py",
+      "line": 28
+    },
+    {
+      "at": "src/flask/__init__.py:15:22",
+      "file": "src/flask/helpers.py",
+      "line": 360
+    }
+  ],
+  "pinnedOn": "2026-12-12",
+  "setup": {
+    "provider": "basedpyright 1.40.2 with Code's pinned Node runtime",
+    "command": "npm pack basedpyright@1.40.2 --ignore-scripts; extract the regular package/ descendants; set CODE_BASEDPYRIGHT_DIR to that absolute root",
+    "bundleFiles": 5419,
+    "bundleBytes": 27852831,
+    "bundleSha256": "03b80295c3882491d99e225b0064dccf5376a7d02e3bffc75a7b9640ab85b560",
+    "projectDependenciesInstalled": false
+  },
+  "observed": {
+    "date": "2026-12-12",
+    "codeSource": "5e32041ccc63d5cc3bc51f87139155b8752083d6",
+    "definitions": {
+      "questions": 3,
+      "knownTargetsFound": 3,
+      "answered": 3,
+      "incomplete": 0
+    },
+    "unchangedTrackedSourceFiles": 236,
+    "relocation": {
+      "questions": 3,
+      "identicalAnswers": 3,
+      "method": "Rename the public checkout root to a different absolute path, run the same requests, compare entire JSON answers, then restore the root name."
+    },
+    "limits": "Read-only local Python navigation without installing Flask's dependencies or running Flask. No reference recall, runtime route, operating-system or MCP qualification."
+  }
+}

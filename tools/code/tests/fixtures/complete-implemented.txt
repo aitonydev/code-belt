@@ -1,0 +1,9 @@
+no: no reference to Store.snapshot, and 1 related declaration tied to it
+answered: 0 references · 2 other occurrences · 2 occurrences, all examined
+scope: workspace /work/app · symbol src/store.ts#Store.snapshot · the declaration on line 5
+other occurrences:
+  src/memory.ts
+    9:3  [related declaration: the compiler ties it to the symbol through an implementation or an override]  snapshot(): string {
+  src/store.ts
+    5:3  [declaration]  snapshot(): string;
+{END}

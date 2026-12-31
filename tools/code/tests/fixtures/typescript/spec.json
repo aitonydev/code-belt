@@ -1,0 +1,630 @@
+{
+  "schema": "heph.carto-proof.fixture-spec/1",
+  "about": "The construct fixture. Hand-written: each fact here is true by construction. The reference sites come from the trailing markers `// @<kind>:<id>[=<alias>][#<n>]` in the sources (r reference, a alias use, l limit site, d declaration, i implementation, o another symbol with the same name). cargo xtask fixture-key joins this file and the markers into key.json.",
+  "symbols": [
+    {
+      "id": "T01",
+      "name": "greet",
+      "kind": "function",
+      "file": "packages/core/src/named.ts",
+      "construct": "named export; re-export; re-export under another name; import under another name; namespace import; destructuring of a namespace; path alias; package name; unowned file; test file; Git-ignored generated file; same name in another scope; name in comment and string"
+    },
+    {
+      "id": "T02",
+      "name": "makeWidget",
+      "kind": "function",
+      "file": "packages/core/src/default-export.ts",
+      "construct": "default export; default import under the same and another name; default re-exported by name through the barrel"
+    },
+    {
+      "id": "T03",
+      "name": "legacyAdd",
+      "kind": "function",
+      "file": "packages/core/src/cjs.ts",
+      "construct": "export = and import = require()"
+    },
+    {
+      "id": "T04",
+      "name": "STAR_LIMIT",
+      "kind": "constant",
+      "file": "packages/core/src/star.ts",
+      "construct": "export * through a barrel"
+    },
+    {
+      "id": "T05",
+      "name": "Shape",
+      "kind": "interface",
+      "file": "packages/core/src/shapes.ts",
+      "construct": "interface with two implementations; type-only import; type-only re-export"
+    },
+    {
+      "id": "T06",
+      "name": "area",
+      "kind": "method",
+      "file": "packages/core/src/shapes.ts",
+      "container": "Shape",
+      "construct": "interface method with two implementations"
+    },
+    {
+      "id": "T07",
+      "name": "Square",
+      "kind": "class",
+      "file": "packages/core/src/shapes.ts",
+      "construct": "class used as a value"
+    },
+    {
+      "id": "T08",
+      "name": "Circle",
+      "kind": "class",
+      "file": "packages/core/src/shapes.ts",
+      "construct": "class used as a value"
+    },
+    {
+      "id": "T09",
+      "name": "Counter",
+      "kind": "class",
+      "file": "packages/core/src/counter.ts",
+      "construct": "class; one name used as a type and as a value"
+    },
+    {
+      "id": "T10",
+      "name": "count",
+      "kind": "property",
+      "file": "packages/core/src/counter.ts",
+      "container": "Counter",
+      "construct": "property"
+    },
+    {
+      "id": "T11",
+      "name": "increment",
+      "kind": "method",
+      "file": "packages/core/src/counter.ts",
+      "container": "Counter",
+      "construct": "method; access by a string key and by a computed name (limits)"
+    },
+    {
+      "id": "T12",
+      "name": "create",
+      "kind": "method",
+      "file": "packages/core/src/counter.ts",
+      "container": "Counter",
+      "construct": "static method"
+    },
+    {
+      "id": "T13",
+      "name": "value",
+      "kind": "property",
+      "file": "packages/core/src/counter.ts",
+      "container": "Counter",
+      "construct": "getter and setter"
+    },
+    {
+      "id": "T14",
+      "name": "speak",
+      "kind": "method",
+      "file": "packages/core/src/animal.ts",
+      "container": "Animal",
+      "construct": "abstract method with an override"
+    },
+    {
+      "id": "T15",
+      "name": "parse",
+      "kind": "function",
+      "file": "packages/core/src/parse.ts",
+      "construct": "function overloads; subpath import by package name"
+    },
+    {
+      "id": "T16",
+      "name": "Level",
+      "kind": "enum",
+      "file": "packages/core/src/level.ts",
+      "construct": "enum used as a type and a value"
+    },
+    {
+      "id": "T17",
+      "name": "High",
+      "kind": "enumMember",
+      "file": "packages/core/src/level.ts",
+      "container": "Level",
+      "construct": "enum member"
+    },
+    {
+      "id": "T18",
+      "name": "Config",
+      "kind": "interface",
+      "file": "packages/core/src/merge.ts",
+      "construct": "declaration merging of two interfaces"
+    },
+    {
+      "id": "T19",
+      "name": "tag",
+      "kind": "function",
+      "file": "packages/core/src/merge.ts",
+      "construct": "declaration merging of a function and a namespace"
+    },
+    {
+      "id": "T20",
+      "name": "identity",
+      "kind": "function",
+      "file": "packages/core/src/generic.ts",
+      "construct": "generic function; consumer in an unowned file"
+    },
+    {
+      "id": "T21",
+      "name": "lazyThing",
+      "kind": "function",
+      "file": "packages/core/src/lazy.ts",
+      "construct": "dynamic import() whose result is destructured"
+    },
+    {
+      "id": "T22",
+      "name": "runPipeline",
+      "kind": "function",
+      "file": "packages/core/src/pipeline.ts",
+      "construct": "re-exported function with callers in product and test"
+    },
+    {
+      "id": "T23",
+      "name": "deadExport",
+      "kind": "function",
+      "file": "packages/core/src/unused.ts",
+      "construct": "exported symbol that nothing uses"
+    },
+    {
+      "id": "T24",
+      "name": "selfOnly",
+      "kind": "function",
+      "file": "packages/core/src/pipeline.ts",
+      "construct": "exported symbol used only in its own file"
+    },
+    {
+      "id": "T25",
+      "name": "testOnly",
+      "kind": "function",
+      "file": "packages/core/src/unused.ts",
+      "construct": "symbol used only by a test"
+    },
+    {
+      "id": "T26",
+      "name": "unusedPrivate",
+      "kind": "function",
+      "file": "packages/core/src/unused.ts",
+      "construct": "file-local symbol that nothing uses"
+    },
+    {
+      "id": "T27",
+      "name": "seedOnly",
+      "kind": "function",
+      "file": "packages/core/src/generic.ts",
+      "construct": "symbol used only by a file that no tsconfig.json owns"
+    },
+    {
+      "id": "T28",
+      "name": "Badge",
+      "kind": "function",
+      "file": "packages/app/src/badge.tsx",
+      "construct": "component used in JSX in a .tsx file"
+    },
+    {
+      "id": "T29",
+      "name": "genOnly",
+      "kind": "function",
+      "file": "packages/core/src/generic.ts",
+      "construct": "symbol used only by a file in a folder that Git ignores"
+    },
+    {
+      "id": "T30",
+      "name": "Animal",
+      "kind": "class",
+      "file": "packages/core/src/animal.ts",
+      "construct": "abstract class extended by another class; used as a type"
+    }
+  ],
+  "callers": {
+    "about": "Each call whose callee resolves to the symbol, directly or through an alias, grouped by the function that encloses the call. `<module>` is a call at the top level of a file.",
+    "T01": [
+      {
+        "file": "packages/core/src/pipeline.ts",
+        "caller": "runPipeline",
+        "calls": 1
+      },
+      {
+        "file": "packages/app/src/use-named.ts",
+        "caller": "welcome",
+        "calls": 2
+      },
+      {
+        "file": "packages/app/src/use-named.ts",
+        "caller": "welcomeTwice",
+        "calls": 2
+      },
+      {
+        "file": "packages/app/src/use-alias.ts",
+        "caller": "<module>",
+        "calls": 1
+      },
+      {
+        "file": "packages/app/src/use-namespace.ts",
+        "caller": "<module>",
+        "calls": 2
+      },
+      {
+        "file": "packages/app/src/generated/client.ts",
+        "caller": "<module>",
+        "calls": 1
+      },
+      {
+        "file": "packages/app/test/greet.test.ts",
+        "caller": "testGreet",
+        "calls": 1
+      },
+      {
+        "file": "scripts/seed.ts",
+        "caller": "<module>",
+        "calls": 1
+      }
+    ],
+    "T22": [
+      {
+        "file": "packages/app/src/main.ts",
+        "caller": "main",
+        "calls": 1
+      },
+      {
+        "file": "packages/app/test/greet.test.ts",
+        "caller": "testGreet",
+        "calls": 1
+      }
+    ],
+    "T15": [
+      {
+        "file": "packages/core/src/pipeline.ts",
+        "caller": "runPipeline",
+        "calls": 1
+      },
+      {
+        "file": "packages/app/src/use-parse.ts",
+        "caller": "<module>",
+        "calls": 2
+      }
+    ],
+    "T20": [
+      {
+        "file": "packages/core/src/pipeline.ts",
+        "caller": "runPipeline",
+        "calls": 1
+      },
+      {
+        "file": "scripts/seed.ts",
+        "caller": "<module>",
+        "calls": 1
+      }
+    ]
+  },
+  "callees": {
+    "about": "The functions that the body calls, by declaration. Built-ins are listed apart because a tool may or may not report them.",
+    "runPipeline": {
+      "file": "packages/core/src/pipeline.ts",
+      "user": [
+        "parse",
+        "selfOnly",
+        "identity",
+        "greet"
+      ],
+      "builtin": [
+        "String"
+      ]
+    },
+    "welcome": {
+      "file": "packages/app/src/use-named.ts",
+      "user": [
+        "greet"
+      ],
+      "builtin": [],
+      "note": "salute is greet under another name; it resolves to the same declaration"
+    },
+    "chorus": {
+      "file": "packages/app/src/use-animal.ts",
+      "user": [
+        "speak"
+      ],
+      "constructors": [
+        "Dog"
+      ],
+      "builtin": []
+    }
+  },
+  "implementations": {
+    "T05": [
+      "packages/core/src/shapes.ts#Square",
+      "packages/core/src/shapes.ts#Circle"
+    ],
+    "T06": [
+      "packages/core/src/shapes.ts#Square.area",
+      "packages/core/src/shapes.ts#Circle.area"
+    ],
+    "T14": [
+      "packages/core/src/animal.ts#Dog.speak"
+    ],
+    "T30": [
+      "packages/core/src/animal.ts#Dog"
+    ]
+  },
+  "definitions": {
+    "about": "carto def <file>#<name> on a name that a consumer file imports, and the declaration it must resolve to.",
+    "cases": [
+      {
+        "ask": "packages/app/src/use-named.ts#greet",
+        "expect": "packages/core/src/named.ts#greet"
+      },
+      {
+        "ask": "packages/app/src/use-alias.ts#hello",
+        "expect": "packages/core/src/named.ts#greet"
+      },
+      {
+        "ask": "packages/app/src/use-default.ts#buildWidget",
+        "expect": "packages/core/src/default-export.ts#makeWidget"
+      },
+      {
+        "ask": "packages/app/src/use-cjs.ts#legacyAdd",
+        "expect": "packages/core/src/cjs.ts#legacyAdd"
+      },
+      {
+        "ask": "packages/app/src/main.ts#runPipeline",
+        "expect": "packages/core/src/pipeline.ts#runPipeline"
+      },
+      {
+        "ask": "packages/app/src/use-star.ts#STAR_LIMIT",
+        "expect": "packages/core/src/star.ts#STAR_LIMIT"
+      }
+    ]
+  },
+  "find": {
+    "about": "carto find <name>: every declaration of the name in the workspace, by file.",
+    "greet": [
+      "packages/core/src/named.ts",
+      "packages/app/src/other-greet.ts"
+    ],
+    "Counter": [
+      "packages/core/src/counter.ts"
+    ],
+    "parse": [
+      "packages/core/src/parse.ts"
+    ],
+    "Config": [
+      "packages/core/src/merge.ts"
+    ],
+    "Badge": [
+      "packages/app/src/badge.tsx"
+    ],
+    "lazyThing": [
+      "packages/core/src/lazy.ts"
+    ]
+  },
+  "unused": {
+    "about": "The question that `carto unused` asks (carto.mjs:2297, :387): each top-level declaration of a deletable kind (class, enum, interface, function, variable, constant) in a tracked, non-test, non-generated file, with zero references anywhere other than its own declaration. Import and export names are references. Top-level only, because the verb reads only the top level of the document symbols. Test files are not examined but their references count.",
+    "trulyUnused": [
+      "packages/core/src/unused.ts#deadExport",
+      "packages/core/src/unused.ts#unusedPrivate",
+      "packages/app/src/use-named.ts#welcome",
+      "packages/app/src/use-named.ts#welcomeTwice",
+      "packages/app/src/use-alias.ts#aliased",
+      "packages/app/src/use-namespace.ts#viaNamespace",
+      "packages/app/src/use-namespace.ts#viaDestructure",
+      "packages/app/src/use-default.ts#widgets",
+      "packages/app/src/use-cjs.ts#sum",
+      "packages/app/src/use-star.ts#limitPlusOne",
+      "packages/app/src/use-shapes.ts#total",
+      "packages/app/src/use-counter.ts#useCounter",
+      "packages/app/src/use-animal.ts#chorus",
+      "packages/app/src/use-parse.ts#asNumber",
+      "packages/app/src/use-parse.ts#asText",
+      "packages/app/src/use-level.ts#high",
+      "packages/app/src/use-level.ts#isHigh",
+      "packages/app/src/use-merge.ts#config",
+      "packages/app/src/use-merge.ts#tagged",
+      "packages/app/src/use-lazy.ts#loadLazy",
+      "packages/app/src/main.ts#main",
+      "packages/app/src/other-greet.ts#local",
+      "packages/app/src/other-greet.ts#label",
+      "packages/app/src/page.tsx#page",
+      "scripts/seed.ts#seeded",
+      "scripts/seed.ts#seededTwo"
+    ],
+    "usedButEasyToMiss": [
+      {
+        "symbol": "packages/core/src/star.ts#STAR_LIMIT",
+        "why": "reached only through export *"
+      },
+      {
+        "symbol": "packages/core/src/lazy.ts#lazyThing",
+        "why": "reached only through a destructured dynamic import()"
+      },
+      {
+        "symbol": "packages/core/src/pipeline.ts#selfOnly",
+        "why": "used only in its own file"
+      },
+      {
+        "symbol": "packages/core/src/unused.ts#testOnly",
+        "why": "used only by a test"
+      },
+      {
+        "symbol": "packages/core/src/cjs.ts#legacyAdd",
+        "why": "reached only through export = and import = require()"
+      },
+      {
+        "symbol": "packages/core/src/default-export.ts#makeWidget",
+        "why": "default export"
+      },
+      {
+        "symbol": "packages/core/src/shapes.ts#Shape",
+        "why": "type-only imports"
+      },
+      {
+        "symbol": "packages/app/src/badge.tsx#Badge",
+        "why": "used only in JSX"
+      },
+      {
+        "symbol": "packages/app/src/other-greet.ts#greet",
+        "why": "file-local, used in its own file; the same name as an export elsewhere"
+      },
+      {
+        "symbol": "packages/core/src/generic.ts#seedOnly",
+        "why": "used only by scripts/seed.ts, which no tsconfig.json owns"
+      },
+      {
+        "symbol": "packages/core/src/generic.ts#genOnly",
+        "why": "used only by a Git-ignored generated file"
+      }
+    ],
+    "notExamined": "packages/app/src/generated/client.ts (generated path), packages/app/test/greet.test.ts (test path), packages/app/src/jsx.d.ts (.d.ts)"
+  },
+  "safeDelete": {
+    "about": "carto safe-delete <file>#<sym>: may the declaration be deleted? safe = no reference anywhere. The worst error is `safe` on a used symbol.",
+    "cases": [
+      {
+        "ask": "packages/core/src/unused.ts#deadExport",
+        "safe": true
+      },
+      {
+        "ask": "packages/core/src/unused.ts#unusedPrivate",
+        "safe": true
+      },
+      {
+        "ask": "packages/core/src/unused.ts#testOnly",
+        "safe": false,
+        "why": "used by a test"
+      },
+      {
+        "ask": "packages/core/src/pipeline.ts#selfOnly",
+        "safe": false,
+        "why": "used in its own file"
+      },
+      {
+        "ask": "packages/core/src/lazy.ts#lazyThing",
+        "safe": false,
+        "why": "destructured dynamic import()"
+      },
+      {
+        "ask": "packages/core/src/star.ts#STAR_LIMIT",
+        "safe": false,
+        "why": "export * barrel"
+      },
+      {
+        "ask": "packages/core/src/cjs.ts#legacyAdd",
+        "safe": false,
+        "why": "export = and import = require()"
+      },
+      {
+        "ask": "packages/core/src/generic.ts#identity",
+        "safe": false,
+        "why": "used in its own package and by an unowned script"
+      },
+      {
+        "ask": "packages/core/src/named.ts#greet",
+        "safe": false,
+        "why": "used in many places"
+      },
+      {
+        "ask": "packages/app/src/badge.tsx#Badge",
+        "safe": false,
+        "why": "used only in JSX"
+      },
+      {
+        "ask": "packages/core/src/default-export.ts#makeWidget",
+        "safe": false,
+        "why": "default export"
+      },
+      {
+        "ask": "packages/core/src/generic.ts#seedOnly",
+        "safe": false,
+        "why": "used only by a file that no tsconfig.json owns"
+      },
+      {
+        "ask": "packages/core/src/generic.ts#genOnly",
+        "safe": false,
+        "why": "used only by a Git-ignored generated file"
+      }
+    ]
+  },
+  "outline": {
+    "about": "Top-level declarations of each file, in order, with the 1-based line of the name.",
+    "packages/core/src/counter.ts": [
+      {
+        "name": "Counter",
+        "line": 1,
+        "children": [
+          "count",
+          "increment",
+          "create",
+          "value",
+          "value"
+        ]
+      }
+    ],
+    "packages/core/src/pipeline.ts": [
+      {
+        "name": "greet",
+        "line": 1,
+        "import": true
+      },
+      {
+        "name": "parse",
+        "line": 2,
+        "import": true
+      },
+      {
+        "name": "identity",
+        "line": 3,
+        "import": true
+      },
+      {
+        "name": "selfOnly",
+        "line": 5
+      },
+      {
+        "name": "runPipeline",
+        "line": 9
+      }
+    ],
+    "packages/core/src/merge.ts": [
+      {
+        "name": "Config",
+        "line": 1
+      },
+      {
+        "name": "Config",
+        "line": 5
+      },
+      {
+        "name": "tag",
+        "line": 9
+      },
+      {
+        "name": "tag",
+        "line": 13
+      }
+    ]
+  },
+  "read": {
+    "about": "carto read <file>#<sym>: the exact span, 1-based lines, inclusive.",
+    "packages/core/src/pipeline.ts#runPipeline": {
+      "start": 9,
+      "end": 13
+    },
+    "packages/core/src/counter.ts#Counter": {
+      "start": 1,
+      "end": 19
+    },
+    "packages/core/src/parse.ts#parse": {
+      "start": 1,
+      "end": 5,
+      "note": "three declarations: two overload signatures and the implementation"
+    },
+    "packages/core/src/merge.ts#tag": {
+      "start": 9,
+      "end": 15,
+      "note": "a function at 9-11 and a namespace at 13-15 with the same name"
+    }
+  }
+}

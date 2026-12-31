@@ -1,0 +1,1350 @@
+diff -ruN a/Cargo.toml b/Cargo.toml
+--- a/Cargo.toml	2006-07-24 02:21:28.000000000 +0100
++++ b/Cargo.toml	2026-12-06 16:39:39.807802954 +0000
+@@ -49,6 +49,10 @@
+ name = "specta_effect"
+ path = "src/lib.rs"
+ 
++[[test]]
++name = "serde_flatten"
++path = "tests/serde_flatten.rs"
++
+ [dependencies.serde]
+ version = "1"
+ optional = true
+diff -ruN a/src/effect.rs b/src/effect.rs
+--- a/src/effect.rs	2006-07-24 02:21:28.000000000 +0100
++++ b/src/effect.rs	2026-12-06 16:39:39.807802954 +0000
+@@ -59,6 +59,7 @@
+     raw: Vec<Cow<'static, str>>,
+     framework_runtime: Option<RuntimeFn>,
+     framework_prelude: Cow<'static, str>,
++    type_namespace: Option<Cow<'static, str>>,
+     /// Output layout mode for generated Effect TypeScript.
+     pub layout: Layout,
+ }
+@@ -77,6 +78,7 @@
+             raw: Vec::new(),
+             framework_runtime: None,
+             framework_prelude: Cow::Borrowed("import { Schema } from \"effect\";"),
++            type_namespace: None,
+             layout: Default::default(),
+         }
+     }
+@@ -87,6 +89,19 @@
+         self
+     }
+ 
++    /// Annotate every non-generic schema with the declared type of the same name in this
++    /// namespace (`export const AbcSchema: Schema.Codec<Wire.Abc>`), so that a recursive schema
++    /// keeps its type and a schema that differs from its declaration fails to compile.
++    pub fn type_namespace(mut self, namespace: impl Into<Cow<'static, str>>) -> Self {
++        self.type_namespace = Some(namespace.into());
++        self
++    }
++
++    /// The namespace of the declared types that annotate the schemas, if one was set.
++    pub(crate) fn type_namespace_of(&self) -> Option<&str> {
++        self.type_namespace.as_deref()
++    }
++
+     /// Add runtime code exported as part of the bindings.
+     pub fn framework_runtime(
+         mut self,
+diff -ruN a/src/generic_types.rs b/src/generic_types.rs
+--- a/src/generic_types.rs	1970-01-01 01:00:00.000000000 +0100
++++ b/src/generic_types.rs	2026-12-06 16:48:55.116410861 +0000
+@@ -0,0 +1,410 @@
++//! Schema types of generic parameters and map keys, for the declarations of generic schemas.
++
++use std::collections::HashSet;
++
++use specta::{
++    Types,
++    datatype::{DataType, Fields, NamedReferenceType, Primitive, Reference},
++};
++
++use crate::{
++    Effect, Error, opaque,
++    primitives::{
++        Generics, escape_string_literal, key_generics_for, map_key_generic_name,
++        named_reference_ty, referenced_schema_name, rendered_reference_generics, sanitise_key,
++    },
++};
++
++pub(crate) fn collect_generic_names(dt: &DataType, result: &mut HashSet<String>) {
++    match dt {
++        DataType::Generic(generic) => {
++            result.insert(generic.name().to_string());
++        }
++        DataType::List(list) => collect_generic_names(&list.ty, result),
++        DataType::Map(map) => {
++            collect_generic_names(map.key_ty(), result);
++            collect_generic_names(map.value_ty(), result);
++        }
++        DataType::Nullable(inner) => collect_generic_names(inner, result),
++        DataType::Struct(strct) => match &strct.fields {
++            Fields::Unit => {}
++            Fields::Unnamed(fields) => {
++                for field in fields.fields.iter().filter_map(|field| field.ty.as_ref()) {
++                    collect_generic_names(field, result);
++                }
++            }
++            Fields::Named(fields) => {
++                for (_, field) in &fields.fields {
++                    if let Some(ty) = &field.ty {
++                        collect_generic_names(ty, result);
++                    }
++                }
++            }
++        },
++        DataType::Enum(enm) => {
++            for (_, variant) in &enm.variants {
++                match &variant.fields {
++                    Fields::Unit => {}
++                    Fields::Unnamed(fields) => {
++                        for field in fields.fields.iter().filter_map(|field| field.ty.as_ref()) {
++                            collect_generic_names(field, result);
++                        }
++                    }
++                    Fields::Named(fields) => {
++                        for (_, field) in &fields.fields {
++                            if let Some(ty) = &field.ty {
++                                collect_generic_names(ty, result);
++                            }
++                        }
++                    }
++                }
++            }
++        }
++        DataType::Tuple(tuple) => {
++            for element in &tuple.elements {
++                collect_generic_names(element, result);
++            }
++        }
++        DataType::Intersection(parts) => {
++            for part in parts {
++                collect_generic_names(part, result);
++            }
++        }
++        DataType::Reference(Reference::Named(reference)) => match &reference.inner {
++            NamedReferenceType::Inline { dt, .. } => collect_generic_names(dt, result),
++            NamedReferenceType::Reference { generics, .. } => {
++                for (_, ty) in generics {
++                    collect_generic_names(ty, result);
++                }
++            }
++            NamedReferenceType::Recursive(_) => {}
++        },
++        DataType::Primitive(_) | DataType::Reference(Reference::Opaque(_)) => {}
++    }
++}
++
++pub(crate) fn generic_map_key_parameters(dt: &DataType, types: &Types) -> HashSet<String> {
++    fn collect_fields(
++        fields: &Fields,
++        types: &Types,
++        in_key: bool,
++        generics: &Generics,
++        visiting: &mut HashSet<Reference>,
++        result: &mut HashSet<String>,
++    ) {
++        match fields {
++            Fields::Unit => {}
++            Fields::Unnamed(fields) => {
++                for field in fields.fields.iter().filter_map(|field| field.ty.as_ref()) {
++                    collect(field, types, in_key, generics, visiting, result);
++                }
++            }
++            Fields::Named(fields) => {
++                for (_, field) in &fields.fields {
++                    if let Some(ty) = &field.ty {
++                        collect(ty, types, in_key, generics, visiting, result);
++                    }
++                }
++            }
++        }
++    }
++
++    fn collect(
++        dt: &DataType,
++        types: &Types,
++        in_key: bool,
++        generics: &Generics,
++        visiting: &mut HashSet<Reference>,
++        result: &mut HashSet<String>,
++    ) {
++        match dt {
++            DataType::Generic(generic) => {
++                if let Some((_, replacement)) = generics
++                    .iter()
++                    .find(|(candidate, _)| candidate == generic)
++                    .filter(|(_, ty)| !matches!(ty, DataType::Generic(candidate) if candidate == generic))
++                {
++                    collect(replacement, types, in_key, generics, visiting, result);
++                } else if in_key {
++                    result.insert(generic.name().to_string());
++                }
++            }
++            DataType::List(list) => collect(&list.ty, types, in_key, generics, visiting, result),
++            DataType::Map(map) => {
++                collect(map.key_ty(), types, true, generics, visiting, result);
++                collect(map.value_ty(), types, false, generics, visiting, result);
++            }
++            DataType::Nullable(inner) => collect(inner, types, in_key, generics, visiting, result),
++            DataType::Struct(strct) => {
++                collect_fields(&strct.fields, types, in_key, generics, visiting, result)
++            }
++            DataType::Enum(enm) => {
++                for (_, variant) in &enm.variants {
++                    collect_fields(&variant.fields, types, in_key, generics, visiting, result);
++                }
++            }
++            DataType::Tuple(tuple) => {
++                for element in &tuple.elements {
++                    collect(element, types, in_key, generics, visiting, result);
++                }
++            }
++            DataType::Intersection(parts) => {
++                for part in parts {
++                    collect(part, types, in_key, generics, visiting, result);
++                }
++            }
++            DataType::Reference(Reference::Named(reference)) => {
++                let key = Reference::Named(reference.clone());
++                if !visiting.insert(key.clone()) {
++                    return;
++                }
++                let result = (|| {
++                    let ty = named_reference_ty(types, reference, &[]).ok()?;
++                    let reference_generics =
++                        rendered_reference_generics(reference, generics, types).ok()?;
++                    collect(ty, types, in_key, &reference_generics, visiting, result);
++                    Some(())
++                })();
++                visiting.remove(&key);
++                let _ = result;
++            }
++            DataType::Primitive(_) | DataType::Reference(Reference::Opaque(_)) => {}
++        }
++    }
++
++    let mut result = HashSet::new();
++    collect(dt, types, false, &[], &mut HashSet::new(), &mut result);
++    result
++}
++
++pub(crate) fn map_key_schema_type(
++    dt: &DataType,
++    types: &Types,
++    generics: &Generics,
++) -> Result<String, Error> {
++    match dt {
++        DataType::Primitive(Primitive::str | Primitive::char | Primitive::bool) => {
++            Ok("typeof Schema.String".to_string())
++        }
++        DataType::Primitive(
++            Primitive::i8
++            | Primitive::i16
++            | Primitive::i32
++            | Primitive::u8
++            | Primitive::u16
++            | Primitive::u32,
++        ) => Ok("typeof Schema.Int".to_string()),
++        DataType::Primitive(Primitive::f16 | Primitive::f32 | Primitive::f64) => {
++            Ok("typeof Schema.Finite".to_string())
++        }
++        DataType::Primitive(_) => Err(Error::bigint_forbidden("generic default key".to_string())),
++        DataType::Struct(strct) => {
++            let Fields::Unnamed(fields) = &strct.fields else {
++                return Ok("Schema.Record.Key".to_string());
++            };
++            let mut fields = fields.fields.iter().filter_map(|field| field.ty.as_ref());
++            let Some(inner) = fields.next() else {
++                return Ok("Schema.Record.Key".to_string());
++            };
++            if fields.next().is_some() {
++                return Ok("Schema.Record.Key".to_string());
++            }
++            map_key_schema_type(inner, types, generics)
++        }
++        DataType::Enum(_) => Ok("typeof Schema.String".to_string()),
++        DataType::Reference(Reference::Named(reference)) => {
++            let ty = named_reference_ty(types, reference, &[])?;
++            let reference_generics = rendered_reference_generics(reference, generics, types)?;
++            map_key_schema_type(ty, types, &reference_generics)
++        }
++        DataType::Generic(generic) => {
++            if let Some((_, replacement)) = generics
++                .iter()
++                .find(|(candidate, _)| candidate == generic)
++                .filter(
++                    |(_, ty)| !matches!(ty, DataType::Generic(candidate) if candidate == generic),
++                )
++            {
++                map_key_schema_type(replacement, types, generics)
++            } else {
++                Ok(map_key_generic_name(generic.name()))
++            }
++        }
++        _ => Ok("Schema.Record.Key".to_string()),
++    }
++}
++
++pub(crate) fn schema_type(
++    dt: &DataType,
++    exporter: &Effect,
++    types: &Types,
++    generics: &Generics,
++) -> Result<String, Error> {
++    match dt {
++        DataType::Primitive(primitive) => Ok(match primitive {
++            Primitive::i8
++            | Primitive::i16
++            | Primitive::i32
++            | Primitive::u8
++            | Primitive::u16
++            | Primitive::u32 => "typeof Schema.Int".to_string(),
++            Primitive::f16 | Primitive::f32 | Primitive::f64 => {
++                "Schema.NullOr<typeof Schema.Finite>".to_string()
++            }
++            Primitive::bool => "typeof Schema.Boolean".to_string(),
++            Primitive::str | Primitive::char => "typeof Schema.String".to_string(),
++            Primitive::usize
++            | Primitive::isize
++            | Primitive::i64
++            | Primitive::u64
++            | Primitive::i128
++            | Primitive::u128
++            | Primitive::f128 => {
++                return Err(Error::bigint_forbidden("generic default".to_string()));
++            }
++        }),
++        DataType::Generic(generic) => Ok(generic.name().to_string()),
++        DataType::List(list) => Ok(format!(
++            "Schema.$Array<{}>",
++            schema_type(&list.ty, exporter, types, generics)?
++        )),
++        DataType::Map(map) => Ok(format!(
++            "Schema.$Record<Schema.Record.Key, {}>",
++            schema_type(map.value_ty(), exporter, types, generics)?
++        )),
++        DataType::Nullable(inner) => Ok(format!(
++            "Schema.NullOr<{}>",
++            schema_type(inner, exporter, types, generics)?
++        )),
++        DataType::Tuple(tuple) => {
++            let elements = tuple
++                .elements
++                .iter()
++                .map(|element| schema_type(element, exporter, types, generics))
++                .collect::<Result<Vec<_>, _>>()?
++                .join(", ");
++            Ok(format!("Schema.Tuple<[{elements}]>"))
++        }
++        DataType::Struct(strct) => match &strct.fields {
++            Fields::Unit => Ok("typeof Schema.Null".to_string()),
++            Fields::Unnamed(fields) => {
++                let mut field_types = fields.fields.iter().filter_map(|field| field.ty.as_ref());
++                let Some(inner) = field_types.next() else {
++                    return Ok("Schema.Tuple<[]>".to_string());
++                };
++                if field_types.next().is_none() {
++                    Ok(schema_type(inner, exporter, types, generics)?)
++                } else {
++                    Ok("Schema.Constraint".to_string())
++                }
++            }
++            Fields::Named(named) => {
++                let fields = named
++                    .fields
++                    .iter()
++                    .filter_map(|(name, field)| field.ty.as_ref().map(|ty| (name, field, ty)))
++                    .map(|(name, field, ty)| {
++                        let ty = schema_type(ty, exporter, types, generics)?;
++                        Ok(if field.optional {
++                            format!("{}: Schema.optionalKey<{ty}>", sanitise_key(name))
++                        } else {
++                            format!("{}: {ty}", sanitise_key(name))
++                        })
++                    })
++                    .collect::<Result<Vec<_>, Error>>()?
++                    .join("; ");
++                Ok(format!("Schema.Struct<{{{fields}}}>"))
++            }
++        },
++        DataType::Enum(enm) => {
++            let variants = enm
++                .variants
++                .iter()
++                .filter(|(_, variant)| !variant.skip)
++                .map(|(name, variant)| match &variant.fields {
++                    Fields::Unit => Ok(format!(
++                        "Schema.Literal<\"{}\">",
++                        escape_string_literal(name)
++                    )),
++                    Fields::Named(named) => {
++                        let fields = named
++                            .fields
++                            .iter()
++                            .filter_map(|(name, field)| field.ty.as_ref().map(|ty| (name, ty)))
++                            .map(|(name, ty)| {
++                                Ok(format!(
++                                    "{}: {}",
++                                    sanitise_key(name),
++                                    schema_type(ty, exporter, types, generics)?
++                                ))
++                            })
++                            .collect::<Result<Vec<_>, Error>>()?
++                            .join("; ");
++                        Ok(format!("Schema.Struct<{{{fields}}}>"))
++                    }
++                    Fields::Unnamed(fields) => {
++                        let elements = fields
++                            .fields
++                            .iter()
++                            .filter_map(|field| field.ty.as_ref())
++                            .map(|ty| schema_type(ty, exporter, types, generics))
++                            .collect::<Result<Vec<_>, _>>()?;
++                        if elements.len() == 1 {
++                            Ok(elements[0].clone())
++                        } else {
++                            Ok(format!("Schema.Tuple<[{}]>", elements.join(", ")))
++                        }
++                    }
++                })
++                .collect::<Result<Vec<_>, Error>>()?;
++            if variants.is_empty() {
++                Ok("typeof Schema.Never".to_string())
++            } else if variants.len() == 1 {
++                Ok(variants[0].clone())
++            } else {
++                Ok(format!("Schema.Union<[{}]>", variants.join(", ")))
++            }
++        }
++        DataType::Intersection(_) => Ok("Schema.Constraint".to_string()),
++        DataType::Reference(Reference::Named(reference)) => {
++            if let NamedReferenceType::Inline { dt, .. } = &reference.inner {
++                return schema_type(dt, exporter, types, generics);
++            }
++            let ndt = types
++                .get(reference)
++                .ok_or_else(|| Error::dangling_named_reference(format!("{reference:?}")))?;
++            let name = referenced_schema_name(exporter, ndt);
++            if ndt.generics.is_empty() {
++                return Ok(format!("typeof {name}"));
++            }
++            let reference_generics = rendered_reference_generics(reference, generics, types)?;
++            let key_generics = key_generics_for(ndt, types);
++            let mut arguments = Vec::new();
++            for (generic, ty) in &reference_generics {
++                arguments.push(schema_type(ty, exporter, types, generics)?);
++                if key_generics.contains(generic.name().as_ref()) {
++                    arguments.push(map_key_schema_type(ty, types, generics)?);
++                }
++            }
++            Ok(format!(
++                "ReturnType<typeof {name}<{}>>",
++                arguments.join(", ")
++            ))
++        }
++        DataType::Reference(Reference::Opaque(reference)) => {
++            if reference.downcast_ref::<opaque::Any>().is_some() {
++                Ok("typeof Schema.Any".to_string())
++            } else if reference.downcast_ref::<opaque::Unknown>().is_some() {
++                Ok("typeof Schema.Unknown".to_string())
++            } else if reference.downcast_ref::<opaque::Never>().is_some() {
++                Ok("typeof Schema.Never".to_string())
++            } else if reference.downcast_ref::<opaque::Number>().is_some() {
++                Ok("typeof Schema.Number".to_string())
++            } else if reference.downcast_ref::<opaque::BigInt>().is_some() {
++                Ok("typeof Schema.BigInt".to_string())
++            } else {
++                Ok("Schema.Constraint".to_string())
++            }
++        }
++    }
++}
+diff -ruN a/src/lib.rs b/src/lib.rs
+--- a/src/lib.rs	2006-07-24 02:21:28.000000000 +0100
++++ b/src/lib.rs	2026-12-06 16:48:38.253603736 +0000
+@@ -41,6 +41,7 @@
+ 
+ mod effect;
+ mod error;
++mod generic_types;
+ mod map_keys;
+ mod opaque;
+ pub mod primitives;
+diff -ruN a/src/primitives.rs b/src/primitives.rs
+--- a/src/primitives.rs	2006-07-24 02:21:28.000000000 +0100
++++ b/src/primitives.rs	2026-12-06 16:48:47.359309678 +0000
+@@ -10,10 +10,19 @@
+     },
+ };
+ 
+-use crate::{Effect, Error, Layout, map_keys, opaque, reserved_names::RESERVED_TYPE_NAMES};
++use crate::{
++    Effect, Error, Layout,
++    generic_types::{
++        collect_generic_names, generic_map_key_parameters, map_key_schema_type, schema_type,
++    },
++    map_keys, opaque,
++    reserved_names::RESERVED_TYPE_NAMES,
++};
+ 
+-type Generics = [(GenericReference, DataType)];
++pub(crate) type Generics = [(GenericReference, DataType)];
+ type RenderStack = Vec<(Cow<'static, str>, Cow<'static, str>)>;
++type ObjectFields = Vec<(Cow<'static, str>, Field)>;
++type FlattenedAlternatives = Vec<(Vec<ObjectFields>, bool)>;
+ 
+ /// Render named types as Effect Schema declarations.
+ pub fn export<'a>(
+@@ -120,9 +129,13 @@
+         )?;
+ 
+         if ndt.generics.is_empty() {
++            let annotation = exporter
++                .type_namespace_of()
++                .map(|namespace| format!(": Schema.Codec<{namespace}.{base_name}>"))
++                .unwrap_or_default();
+             writeln!(
+                 out,
+-                "{indent}export const {schema_name} = {};",
++                "{indent}export const {schema_name}{annotation} = {};",
+                 indent_continuations(&body, indent)
+             )?;
+             return Ok(());
+@@ -284,7 +297,18 @@
+     use Primitive::*;
+ 
+     Ok(match primitive {
+-        i8 | i16 | i32 | u8 | u16 | u32 => "Schema.Int",
++        i8 => "Schema.Int.pipe(Schema.check(Schema.isBetween({ minimum: -128, maximum: 127 })))",
++        i16 => {
++            "Schema.Int.pipe(Schema.check(Schema.isBetween({ minimum: -32768, maximum: 32767 })))"
++        }
++        i32 => {
++            "Schema.Int.pipe(Schema.check(Schema.isBetween({ minimum: -2147483648, maximum: 2147483647 })))"
++        }
++        u8 => "Schema.Int.pipe(Schema.check(Schema.isBetween({ minimum: 0, maximum: 255 })))",
++        u16 => "Schema.Int.pipe(Schema.check(Schema.isBetween({ minimum: 0, maximum: 65535 })))",
++        u32 => {
++            "Schema.Int.pipe(Schema.check(Schema.isBetween({ minimum: 0, maximum: 4294967295 })))"
++        }
+         f16 | f32 | f64 => "Schema.NullOr(Schema.Finite)",
+         usize | isize | i64 | u64 | i128 | u128 | f128 => {
+             return Err(Error::bigint_forbidden(location.join(".")));
+@@ -326,9 +350,13 @@
+ 
+     if let Some(length) = list.length {
+         let elements = std::iter::repeat_n(element, length).collect::<Vec<_>>();
+-        write!(out, "Schema.Tuple([{}])", elements.join(", "))?;
++        write!(
++            out,
++            "Schema.mutable(Schema.Tuple([{}]))",
++            elements.join(", ")
++        )?;
+     } else {
+-        write!(out, "Schema.Array({element})")?;
++        write!(out, "Schema.mutable(Schema.Array({element}))")?;
+     }
+     Ok(())
+ }
+@@ -517,7 +545,7 @@
+                 .downcast_ref::<opaque::Define>()
+                 .map(|define| define.0.as_ref())
+                 .unwrap_or_default();
+-            write!(out, "({raw}) as Schema.Record.Key")?;
++            write!(out, "({raw})")?;
+         }
+         DataType::Tuple(_)
+         | DataType::List(_)
+@@ -620,7 +648,11 @@
+         )?;
+         elements.push(rendered);
+     }
+-    write!(out, "Schema.Tuple([{}])", elements.join(", "))?;
++    write!(
++        out,
++        "Schema.mutable(Schema.Tuple([{}]))",
++        elements.join(", ")
++    )?;
+     Ok(())
+ }
+ 
+@@ -693,7 +725,12 @@
+ 
+ fn tuple_with_optional_suffix(items: &[String], required_len: usize) -> String {
+     let variants = (required_len..=items.len())
+-        .map(|length| format!("Schema.Tuple([{}])", items[..length].join(", ")))
++        .map(|length| {
++            format!(
++                "Schema.mutable(Schema.Tuple([{}]))",
++                items[..length].join(", ")
++            )
++        })
+         .collect::<Vec<_>>();
+     match variants.as_slice() {
+         [variant] => variant.clone(),
+@@ -1138,7 +1175,7 @@
+ 
+     let mut fields = Vec::new();
+     let mut records = Vec::new();
+-    let mut aliases = Vec::new();
++    let mut aliases: FlattenedAlternatives = Vec::new();
+     for part in parts {
+         collect_object_part(
+             part,
+@@ -1158,14 +1195,14 @@
+         );
+     }
+ 
+-    let mut combinations = vec![fields];
+-    for branches in aliases {
++    let mut combinations = vec![(fields, false)];
++    for (branches, strict) in aliases {
+         let mut next = Vec::new();
+-        for combination in &combinations {
++        for (combination, combination_strict) in &combinations {
+             for branch in &branches {
+                 let mut merged = combination.clone();
+                 merged.extend(branch.iter().cloned());
+-                next.push(merged);
++                next.push((merged, *combination_strict || strict));
+                 if next.len() > 256 {
+                     return Err(Error::alias_combination_limit(location.join("."), 256));
+                 }
+@@ -1175,18 +1212,33 @@
+     }
+ 
+     let mut rendered = Vec::with_capacity(combinations.len());
+-    for fields in combinations {
++    for (fields, strict) in combinations {
++        if strict && !records.is_empty() {
++            return Err(Error::unrepresentable_flattened_generic(location.join(".")));
++        }
+         let mut schema = String::new();
+-        render_intersection_object(
+-            &mut schema,
+-            exporter,
+-            types,
+-            &fields,
+-            &records,
+-            location.clone(),
+-            generics,
+-            stack,
+-        )?;
++        if strict {
++            render_closed_object(
++                &mut schema,
++                exporter,
++                types,
++                &fields,
++                location.clone(),
++                generics,
++                stack,
++            )?;
++        } else {
++            render_intersection_object(
++                &mut schema,
++                exporter,
++                types,
++                &fields,
++                &records,
++                location.clone(),
++                generics,
++                stack,
++            )?;
++        }
+         if !rendered.contains(&schema) {
+             rendered.push(schema);
+         }
+@@ -1263,7 +1315,7 @@
+     visiting: &mut HashSet<Reference>,
+     fields: &mut Vec<(Cow<'static, str>, Field)>,
+     records: &mut Vec<DataType>,
+-    aliases: &mut Vec<Vec<Vec<(Cow<'static, str>, Field)>>>,
++    aliases: &mut FlattenedAlternatives,
+     location: &[Cow<'static, str>],
+ ) -> Result<(), Error> {
+     match dt {
+@@ -1317,7 +1369,39 @@
+                     )?,
+                 );
+             }
+-            aliases.push(branches);
++            aliases.push((branches, false));
++            Ok(())
++        }
++        DataType::Enum(enm)
++            if enm
++                .attributes
++                .contains_key("specta_serde:enum_repr_rewritten") =>
++        {
++            let branches = enm
++                .variants
++                .iter()
++                .filter(|(_, variant)| !variant.skip)
++                .map(|(_, variant)| {
++                    let mut fields = object_fields_for_fields(
++                        &variant.fields,
++                        types,
++                        generics,
++                        &mut HashSet::new(),
++                    )
++                    .ok_or_else(|| Error::unrepresentable_flattened_generic(location.join(".")))?;
++                    for (_, field) in &mut fields {
++                        if let Some(ty) = &mut field.ty {
++                            substitute_generics(ty, generics);
++                        }
++                    }
++                    Ok::<ObjectFields, Error>(fields)
++                })
++                .collect::<Result<Vec<_>, _>>()?;
++            aliases.push((
++                branches,
++                enm.attributes
++                    .contains_key("serde:container:deny_unknown_fields"),
++            ));
+             Ok(())
+         }
+         DataType::Reference(Reference::Named(reference)) => {
+@@ -1473,7 +1557,8 @@
+     let recursive = stack.last().is_some_and(|(module, name)| {
+         named_type_reaches(types, ndt, module, name, &mut HashSet::new())
+     });
+-    if recursive {
++    // A schema annotated with its declared type already breaks the cycle for the compiler.
++    if recursive && exporter.type_namespace_of().is_none() {
+         write!(
+             out,
+             "Schema.suspend((): Schema.Codec<unknown> => {expression})"
+@@ -1600,7 +1685,7 @@
+     }
+ }
+ 
+-fn named_reference_ty<'a>(
++pub(crate) fn named_reference_ty<'a>(
+     types: &'a Types,
+     reference: &'a NamedReference,
+     location: &[Cow<'static, str>],
+@@ -1618,7 +1703,7 @@
+     }
+ }
+ 
+-fn rendered_reference_generics(
++pub(crate) fn rendered_reference_generics(
+     reference: &NamedReference,
+     outer_generics: &Generics,
+     types: &Types,
+@@ -1755,7 +1840,7 @@
+     }
+ }
+ 
+-fn key_generics_for(ndt: &NamedDataType, types: &Types) -> HashSet<String> {
++pub(crate) fn key_generics_for(ndt: &NamedDataType, types: &Types) -> HashSet<String> {
+     let Some(ty) = ndt.ty.as_ref() else {
+         return HashSet::new();
+     };
+@@ -1777,396 +1862,6 @@
+     }
+ }
+ 
+-fn collect_generic_names(dt: &DataType, result: &mut HashSet<String>) {
+-    match dt {
+-        DataType::Generic(generic) => {
+-            result.insert(generic.name().to_string());
+-        }
+-        DataType::List(list) => collect_generic_names(&list.ty, result),
+-        DataType::Map(map) => {
+-            collect_generic_names(map.key_ty(), result);
+-            collect_generic_names(map.value_ty(), result);
+-        }
+-        DataType::Nullable(inner) => collect_generic_names(inner, result),
+-        DataType::Struct(strct) => match &strct.fields {
+-            Fields::Unit => {}
+-            Fields::Unnamed(fields) => {
+-                for field in fields.fields.iter().filter_map(|field| field.ty.as_ref()) {
+-                    collect_generic_names(field, result);
+-                }
+-            }
+-            Fields::Named(fields) => {
+-                for (_, field) in &fields.fields {
+-                    if let Some(ty) = &field.ty {
+-                        collect_generic_names(ty, result);
+-                    }
+-                }
+-            }
+-        },
+-        DataType::Enum(enm) => {
+-            for (_, variant) in &enm.variants {
+-                match &variant.fields {
+-                    Fields::Unit => {}
+-                    Fields::Unnamed(fields) => {
+-                        for field in fields.fields.iter().filter_map(|field| field.ty.as_ref()) {
+-                            collect_generic_names(field, result);
+-                        }
+-                    }
+-                    Fields::Named(fields) => {
+-                        for (_, field) in &fields.fields {
+-                            if let Some(ty) = &field.ty {
+-                                collect_generic_names(ty, result);
+-                            }
+-                        }
+-                    }
+-                }
+-            }
+-        }
+-        DataType::Tuple(tuple) => {
+-            for element in &tuple.elements {
+-                collect_generic_names(element, result);
+-            }
+-        }
+-        DataType::Intersection(parts) => {
+-            for part in parts {
+-                collect_generic_names(part, result);
+-            }
+-        }
+-        DataType::Reference(Reference::Named(reference)) => match &reference.inner {
+-            NamedReferenceType::Inline { dt, .. } => collect_generic_names(dt, result),
+-            NamedReferenceType::Reference { generics, .. } => {
+-                for (_, ty) in generics {
+-                    collect_generic_names(ty, result);
+-                }
+-            }
+-            NamedReferenceType::Recursive(_) => {}
+-        },
+-        DataType::Primitive(_) | DataType::Reference(Reference::Opaque(_)) => {}
+-    }
+-}
+-
+-fn generic_map_key_parameters(dt: &DataType, types: &Types) -> HashSet<String> {
+-    fn collect_fields(
+-        fields: &Fields,
+-        types: &Types,
+-        in_key: bool,
+-        generics: &Generics,
+-        visiting: &mut HashSet<Reference>,
+-        result: &mut HashSet<String>,
+-    ) {
+-        match fields {
+-            Fields::Unit => {}
+-            Fields::Unnamed(fields) => {
+-                for field in fields.fields.iter().filter_map(|field| field.ty.as_ref()) {
+-                    collect(field, types, in_key, generics, visiting, result);
+-                }
+-            }
+-            Fields::Named(fields) => {
+-                for (_, field) in &fields.fields {
+-                    if let Some(ty) = &field.ty {
+-                        collect(ty, types, in_key, generics, visiting, result);
+-                    }
+-                }
+-            }
+-        }
+-    }
+-
+-    fn collect(
+-        dt: &DataType,
+-        types: &Types,
+-        in_key: bool,
+-        generics: &Generics,
+-        visiting: &mut HashSet<Reference>,
+-        result: &mut HashSet<String>,
+-    ) {
+-        match dt {
+-            DataType::Generic(generic) => {
+-                if let Some((_, replacement)) = generics
+-                    .iter()
+-                    .find(|(candidate, _)| candidate == generic)
+-                    .filter(|(_, ty)| !matches!(ty, DataType::Generic(candidate) if candidate == generic))
+-                {
+-                    collect(replacement, types, in_key, generics, visiting, result);
+-                } else if in_key {
+-                    result.insert(generic.name().to_string());
+-                }
+-            }
+-            DataType::List(list) => collect(&list.ty, types, in_key, generics, visiting, result),
+-            DataType::Map(map) => {
+-                collect(map.key_ty(), types, true, generics, visiting, result);
+-                collect(map.value_ty(), types, false, generics, visiting, result);
+-            }
+-            DataType::Nullable(inner) => collect(inner, types, in_key, generics, visiting, result),
+-            DataType::Struct(strct) => {
+-                collect_fields(&strct.fields, types, in_key, generics, visiting, result)
+-            }
+-            DataType::Enum(enm) => {
+-                for (_, variant) in &enm.variants {
+-                    collect_fields(&variant.fields, types, in_key, generics, visiting, result);
+-                }
+-            }
+-            DataType::Tuple(tuple) => {
+-                for element in &tuple.elements {
+-                    collect(element, types, in_key, generics, visiting, result);
+-                }
+-            }
+-            DataType::Intersection(parts) => {
+-                for part in parts {
+-                    collect(part, types, in_key, generics, visiting, result);
+-                }
+-            }
+-            DataType::Reference(Reference::Named(reference)) => {
+-                let key = Reference::Named(reference.clone());
+-                if !visiting.insert(key.clone()) {
+-                    return;
+-                }
+-                let result = (|| {
+-                    let ty = named_reference_ty(types, reference, &[]).ok()?;
+-                    let reference_generics =
+-                        rendered_reference_generics(reference, generics, types).ok()?;
+-                    collect(ty, types, in_key, &reference_generics, visiting, result);
+-                    Some(())
+-                })();
+-                visiting.remove(&key);
+-                let _ = result;
+-            }
+-            DataType::Primitive(_) | DataType::Reference(Reference::Opaque(_)) => {}
+-        }
+-    }
+-
+-    let mut result = HashSet::new();
+-    collect(dt, types, false, &[], &mut HashSet::new(), &mut result);
+-    result
+-}
+-
+-fn map_key_schema_type(dt: &DataType, types: &Types, generics: &Generics) -> Result<String, Error> {
+-    match dt {
+-        DataType::Primitive(Primitive::str | Primitive::char | Primitive::bool) => {
+-            Ok("typeof Schema.String".to_string())
+-        }
+-        DataType::Primitive(
+-            Primitive::i8
+-            | Primitive::i16
+-            | Primitive::i32
+-            | Primitive::u8
+-            | Primitive::u16
+-            | Primitive::u32,
+-        ) => Ok("typeof Schema.Int".to_string()),
+-        DataType::Primitive(Primitive::f16 | Primitive::f32 | Primitive::f64) => {
+-            Ok("typeof Schema.Finite".to_string())
+-        }
+-        DataType::Primitive(_) => Err(Error::bigint_forbidden("generic default key".to_string())),
+-        DataType::Struct(strct) => {
+-            let Fields::Unnamed(fields) = &strct.fields else {
+-                return Ok("Schema.Record.Key".to_string());
+-            };
+-            let mut fields = fields.fields.iter().filter_map(|field| field.ty.as_ref());
+-            let Some(inner) = fields.next() else {
+-                return Ok("Schema.Record.Key".to_string());
+-            };
+-            if fields.next().is_some() {
+-                return Ok("Schema.Record.Key".to_string());
+-            }
+-            map_key_schema_type(inner, types, generics)
+-        }
+-        DataType::Enum(_) => Ok("typeof Schema.String".to_string()),
+-        DataType::Reference(Reference::Named(reference)) => {
+-            let ty = named_reference_ty(types, reference, &[])?;
+-            let reference_generics = rendered_reference_generics(reference, generics, types)?;
+-            map_key_schema_type(ty, types, &reference_generics)
+-        }
+-        DataType::Generic(generic) => {
+-            if let Some((_, replacement)) = generics
+-                .iter()
+-                .find(|(candidate, _)| candidate == generic)
+-                .filter(
+-                    |(_, ty)| !matches!(ty, DataType::Generic(candidate) if candidate == generic),
+-                )
+-            {
+-                map_key_schema_type(replacement, types, generics)
+-            } else {
+-                Ok(map_key_generic_name(generic.name()))
+-            }
+-        }
+-        _ => Ok("Schema.Record.Key".to_string()),
+-    }
+-}
+-
+-fn schema_type(
+-    dt: &DataType,
+-    exporter: &Effect,
+-    types: &Types,
+-    generics: &Generics,
+-) -> Result<String, Error> {
+-    match dt {
+-        DataType::Primitive(primitive) => Ok(match primitive {
+-            Primitive::i8
+-            | Primitive::i16
+-            | Primitive::i32
+-            | Primitive::u8
+-            | Primitive::u16
+-            | Primitive::u32 => "typeof Schema.Int".to_string(),
+-            Primitive::f16 | Primitive::f32 | Primitive::f64 => {
+-                "Schema.NullOr<typeof Schema.Finite>".to_string()
+-            }
+-            Primitive::bool => "typeof Schema.Boolean".to_string(),
+-            Primitive::str | Primitive::char => "typeof Schema.String".to_string(),
+-            Primitive::usize
+-            | Primitive::isize
+-            | Primitive::i64
+-            | Primitive::u64
+-            | Primitive::i128
+-            | Primitive::u128
+-            | Primitive::f128 => {
+-                return Err(Error::bigint_forbidden("generic default".to_string()));
+-            }
+-        }),
+-        DataType::Generic(generic) => Ok(generic.name().to_string()),
+-        DataType::List(list) => Ok(format!(
+-            "Schema.$Array<{}>",
+-            schema_type(&list.ty, exporter, types, generics)?
+-        )),
+-        DataType::Map(map) => Ok(format!(
+-            "Schema.$Record<Schema.Record.Key, {}>",
+-            schema_type(map.value_ty(), exporter, types, generics)?
+-        )),
+-        DataType::Nullable(inner) => Ok(format!(
+-            "Schema.NullOr<{}>",
+-            schema_type(inner, exporter, types, generics)?
+-        )),
+-        DataType::Tuple(tuple) => {
+-            let elements = tuple
+-                .elements
+-                .iter()
+-                .map(|element| schema_type(element, exporter, types, generics))
+-                .collect::<Result<Vec<_>, _>>()?
+-                .join(", ");
+-            Ok(format!("Schema.Tuple<[{elements}]>"))
+-        }
+-        DataType::Struct(strct) => match &strct.fields {
+-            Fields::Unit => Ok("typeof Schema.Null".to_string()),
+-            Fields::Unnamed(fields) => {
+-                let mut field_types = fields.fields.iter().filter_map(|field| field.ty.as_ref());
+-                let Some(inner) = field_types.next() else {
+-                    return Ok("Schema.Tuple<[]>".to_string());
+-                };
+-                if field_types.next().is_none() {
+-                    Ok(schema_type(inner, exporter, types, generics)?)
+-                } else {
+-                    Ok("Schema.Constraint".to_string())
+-                }
+-            }
+-            Fields::Named(named) => {
+-                let fields = named
+-                    .fields
+-                    .iter()
+-                    .filter_map(|(name, field)| field.ty.as_ref().map(|ty| (name, field, ty)))
+-                    .map(|(name, field, ty)| {
+-                        let ty = schema_type(ty, exporter, types, generics)?;
+-                        Ok(if field.optional {
+-                            format!("{}: Schema.optionalKey<{ty}>", sanitise_key(name))
+-                        } else {
+-                            format!("{}: {ty}", sanitise_key(name))
+-                        })
+-                    })
+-                    .collect::<Result<Vec<_>, Error>>()?
+-                    .join("; ");
+-                Ok(format!("Schema.Struct<{{{fields}}}>"))
+-            }
+-        },
+-        DataType::Enum(enm) => {
+-            let variants = enm
+-                .variants
+-                .iter()
+-                .filter(|(_, variant)| !variant.skip)
+-                .map(|(name, variant)| match &variant.fields {
+-                    Fields::Unit => Ok(format!(
+-                        "Schema.Literal<\"{}\">",
+-                        escape_string_literal(name)
+-                    )),
+-                    Fields::Named(named) => {
+-                        let fields = named
+-                            .fields
+-                            .iter()
+-                            .filter_map(|(name, field)| field.ty.as_ref().map(|ty| (name, ty)))
+-                            .map(|(name, ty)| {
+-                                Ok(format!(
+-                                    "{}: {}",
+-                                    sanitise_key(name),
+-                                    schema_type(ty, exporter, types, generics)?
+-                                ))
+-                            })
+-                            .collect::<Result<Vec<_>, Error>>()?
+-                            .join("; ");
+-                        Ok(format!("Schema.Struct<{{{fields}}}>"))
+-                    }
+-                    Fields::Unnamed(fields) => {
+-                        let elements = fields
+-                            .fields
+-                            .iter()
+-                            .filter_map(|field| field.ty.as_ref())
+-                            .map(|ty| schema_type(ty, exporter, types, generics))
+-                            .collect::<Result<Vec<_>, _>>()?;
+-                        if elements.len() == 1 {
+-                            Ok(elements[0].clone())
+-                        } else {
+-                            Ok(format!("Schema.Tuple<[{}]>", elements.join(", ")))
+-                        }
+-                    }
+-                })
+-                .collect::<Result<Vec<_>, Error>>()?;
+-            if variants.is_empty() {
+-                Ok("typeof Schema.Never".to_string())
+-            } else if variants.len() == 1 {
+-                Ok(variants[0].clone())
+-            } else {
+-                Ok(format!("Schema.Union<[{}]>", variants.join(", ")))
+-            }
+-        }
+-        DataType::Intersection(_) => Ok("Schema.Constraint".to_string()),
+-        DataType::Reference(Reference::Named(reference)) => {
+-            if let NamedReferenceType::Inline { dt, .. } = &reference.inner {
+-                return schema_type(dt, exporter, types, generics);
+-            }
+-            let ndt = types
+-                .get(reference)
+-                .ok_or_else(|| Error::dangling_named_reference(format!("{reference:?}")))?;
+-            let name = referenced_schema_name(exporter, ndt);
+-            if ndt.generics.is_empty() {
+-                return Ok(format!("typeof {name}"));
+-            }
+-            let reference_generics = rendered_reference_generics(reference, generics, types)?;
+-            let key_generics = key_generics_for(ndt, types);
+-            let mut arguments = Vec::new();
+-            for (generic, ty) in &reference_generics {
+-                arguments.push(schema_type(ty, exporter, types, generics)?);
+-                if key_generics.contains(generic.name().as_ref()) {
+-                    arguments.push(map_key_schema_type(ty, types, generics)?);
+-                }
+-            }
+-            Ok(format!(
+-                "ReturnType<typeof {name}<{}>>",
+-                arguments.join(", ")
+-            ))
+-        }
+-        DataType::Reference(Reference::Opaque(reference)) => {
+-            if reference.downcast_ref::<opaque::Any>().is_some() {
+-                Ok("typeof Schema.Any".to_string())
+-            } else if reference.downcast_ref::<opaque::Unknown>().is_some() {
+-                Ok("typeof Schema.Unknown".to_string())
+-            } else if reference.downcast_ref::<opaque::Never>().is_some() {
+-                Ok("typeof Schema.Never".to_string())
+-            } else if reference.downcast_ref::<opaque::Number>().is_some() {
+-                Ok("typeof Schema.Number".to_string())
+-            } else if reference.downcast_ref::<opaque::BigInt>().is_some() {
+-                Ok("typeof Schema.BigInt".to_string())
+-            } else {
+-                Ok("Schema.Constraint".to_string())
+-            }
+-        }
+-    }
+-}
+-
+ pub(crate) fn exported_type_name<'a>(exporter: &Effect, ndt: &'a NamedDataType) -> Cow<'a, str> {
+     match exporter.layout {
+         Layout::ModulePrefixedName => {
+@@ -2181,7 +1876,7 @@
+     }
+ }
+ 
+-fn referenced_schema_name(exporter: &Effect, ndt: &NamedDataType) -> String {
++pub(crate) fn referenced_schema_name(exporter: &Effect, ndt: &NamedDataType) -> String {
+     let base = exported_type_name(exporter, ndt);
+     match exporter.layout {
+         Layout::Namespaces => {
+@@ -2225,7 +1920,7 @@
+     Ok(())
+ }
+ 
+-fn sanitise_key(name: &str) -> String {
++pub(crate) fn sanitise_key(name: &str) -> String {
+     if is_identifier(name) {
+         if name == "__proto__" {
+             "[\"__proto__\"]".to_string()
+@@ -2237,7 +1932,7 @@
+     }
+ }
+ 
+-fn is_identifier(name: &str) -> bool {
++pub(crate) fn is_identifier(name: &str) -> bool {
+     let mut chars = name.chars();
+     let Some(first) = chars.next() else {
+         return false;
+@@ -2273,7 +1968,7 @@
+     Cow::Owned(escaped)
+ }
+ 
+-fn child_location(
++pub(crate) fn child_location(
+     location: &[Cow<'static, str>],
+     child: impl Into<Cow<'static, str>>,
+ ) -> Vec<Cow<'static, str>> {
+@@ -2282,7 +1977,7 @@
+     location
+ }
+ 
+-fn rust_type_path(ndt: &NamedDataType) -> String {
++pub(crate) fn rust_type_path(ndt: &NamedDataType) -> String {
+     if ndt.module_path.is_empty() {
+         ndt.name.to_string()
+     } else {
+@@ -2290,7 +1985,7 @@
+     }
+ }
+ 
+-fn map_key_generic_name(generic: &str) -> String {
++pub(crate) fn map_key_generic_name(generic: &str) -> String {
+     ["$key$", generic].concat()
+ }
+ 
+diff -ruN a/tests/serde_flatten.rs b/tests/serde_flatten.rs
+--- a/tests/serde_flatten.rs	1970-01-01 01:00:00.000000000 +0100
++++ b/tests/serde_flatten.rs	2026-12-06 16:39:39.808306003 +0000
+@@ -0,0 +1,145 @@
++//! Flattened Serde enums must retain their concrete wire shape in generated schemas.
++
++use serde::{Deserialize, Serialize};
++use specta::{
++    Format, Type, Types,
++    datatype::{DataType, Reference},
++};
++use specta_effect::{Effect, primitives};
++
++#[derive(Deserialize, Serialize, Type)]
++#[serde(rename_all = "snake_case")]
++enum Basis {
++    Structural,
++    Explicit,
++}
++
++#[derive(Deserialize, Serialize, Type)]
++#[serde(rename_all = "snake_case")]
++enum Finality {
++    Complete,
++    Partial,
++}
++
++#[derive(Deserialize, Serialize, Type)]
++#[serde(tag = "origin", rename_all = "snake_case", deny_unknown_fields)]
++enum Speaker {
++    Human {
++        basis: Basis,
++        queued: bool,
++    },
++    Assistant {
++        basis: Basis,
++        finality: Finality,
++        tool_calls: u32,
++    },
++    Tool {
++        basis: Basis,
++    },
++    Unknown {
++        queued: bool,
++    },
++}
++
++#[derive(Deserialize, Serialize, Type)]
++#[serde(rename_all = "camelCase")]
++struct Message {
++    id: Option<String>,
++    #[serde(flatten)]
++    speaker: Speaker,
++    started_by: Option<String>,
++    shown: String,
++}
++
++#[derive(Deserialize, Serialize, Type)]
++#[serde(tag = "origin", rename_all = "snake_case", deny_unknown_fields)]
++enum GenericSpeaker<T> {
++    Tool { basis: T },
++}
++
++#[derive(Deserialize, Serialize, Type)]
++struct GenericMessage {
++    id: String,
++    #[serde(flatten)]
++    speaker: GenericSpeaker<Basis>,
++}
++
++#[derive(Deserialize, Serialize, Type)]
++enum ExternalSpeaker {
++    Tool { basis: Basis },
++}
++
++#[derive(Deserialize, Serialize, Type)]
++struct ExternalMessage {
++    id: String,
++    #[serde(flatten)]
++    speaker: ExternalSpeaker,
++}
++
++fn serialize_schema<T: Type>() -> Result<String, String> {
++    let mut raw = Types::default();
++    let root = T::definition(&mut raw);
++    let phased = Format::map_types(&specta_serde::PhasesFormat, &raw)
++        .map_err(|error| error.to_string())?
++        .into_owned();
++    let selected =
++        specta_serde::select_phase_datatype(&root, &phased, specta_serde::Phase::Serialize);
++    let DataType::Reference(Reference::Named(reference)) = selected else {
++        return Err("root did not resolve to a named reference".into());
++    };
++    let body = phased
++        .get(&reference)
++        .and_then(|named| named.ty.as_ref())
++        .ok_or("serialized root has no body")?;
++    primitives::inline(&Effect::default(), &phased, body).map_err(|error| error.to_string())
++}
++
++#[test]
++fn internally_tagged_flatten_expands_variants_and_preserves_strictness_and_references() {
++    let schema = serialize_schema::<Message>().expect("the flattened Message is representable");
++    assert!(schema.contains("Schema.Union(["), "{schema}");
++    assert!(
++        schema.contains("origin: Schema.Literal(\"tool\")"),
++        "{schema}"
++    );
++    assert!(
++        schema.contains("origin: Schema.Literal(\"assistant\")"),
++        "{schema}"
++    );
++    assert!(
++        schema.contains("basis: Schema.suspend(() => BasisSchema)"),
++        "{schema}"
++    );
++    assert!(schema.contains("Schema.StructWithRest("), "{schema}");
++    assert!(
++        schema.contains("id: Schema.NullOr(Schema.String.pipe"),
++        "{schema}"
++    );
++    assert!(
++        schema.contains("startedBy: Schema.NullOr(Schema.String.pipe"),
++        "{schema}"
++    );
++    assert!(schema.contains("shown: Schema.String"), "{schema}");
++}
++
++#[test]
++fn a_concrete_generic_argument_is_substituted_before_flattening() {
++    let schema =
++        serialize_schema::<GenericMessage>().expect("the concrete generic is representable");
++    assert!(
++        schema.contains("basis: Schema.suspend(() => BasisSchema)"),
++        "{schema}"
++    );
++    assert!(!schema.contains("Schema.Generic"), "{schema}");
++}
++
++#[test]
++fn externally_tagged_flatten_keeps_its_nested_variant_key() {
++    let schema = serialize_schema::<ExternalMessage>().expect("the external enum is representable");
++    assert!(schema.contains("Tool: Schema.Struct({"), "{schema}");
++    assert!(
++        schema.contains("basis: Schema.suspend(() => BasisSchema)"),
++        "{schema}"
++    );
++    assert!(schema.contains("id: Schema.String"), "{schema}");
++}

@@ -1,0 +1,12 @@
+[
+  [
+    "src/shape.ts#Shape.area",
+    "src/shape.ts:2:3",
+    "src/shape.ts:5:3"
+  ],
+  [
+    "src/shape.ts#Square.area",
+    "src/shape.ts:5:3",
+    "src/shape.ts:2:3"
+  ]
+]

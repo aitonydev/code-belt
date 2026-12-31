@@ -1,0 +1,54 @@
+makeStore(): Store — exported function
+definition: packages/core/src/store.ts:12:36–45
+body: lines 12–14
+
+BOUNDED · 12 reference sites + 1 declaration · 7 files
+3/3 projects loaded; excluded/unowned files remain unchecked.
+Positions are line:column; end columns are exclusive.
+
+prod: 8 reference sites in 4 files
+  packages/app/src/main.ts
+    1:35–44  import
+    4:40–49  call · run(): string [lines 3–7]
+              const store = makeStore();
+
+  packages/app/src/dynamic.ts
+    1:37–46  import as build
+    1:50–55  local alias binding: build
+    4:52–57  call through build · viaString initializer
+
+  packages/app/src/legacy.js
+    2:34–43  import
+    6:32–41  call · legacy() [lines 5–7]
+              return makeStore().snapshot();
+
+  packages/core/src/index.ts
+    1:38–47  re-export from ./store
+
+test: 0 checked reference sites
+  Unchecked candidates:
+    packages/core/src/store.test.ts:1  import
+    packages/core/src/store.test.ts:3  call
+  Reason: this file is excluded from its project.
+
+generated: 2 reference sites in 1 file
+  packages/core/src/generated/api.gen.ts
+    2:35–44  import
+    3:61–70  call · generatedClient
+  Generator command: unknown.
+
+tooling: 2 reference sites in 1 file
+  tools/report.ts
+    1:37–46  import
+    2:54–63  call · report
+
+Other unchecked candidates:
+  scripts/seed.ts:1–2  import + call; no owning project
+
+Key-shaped matches — separate from references:
+  packages/core/src/store.test.ts:5  mock key
+  packages/app/src/dynamic.ts:5     object key
+
+Shown: 13/13 observed typed sites; none omitted.
+Rename considerations: barrel export, alias build, generated source.
+Next: carto workspace doctor --hole scripts/seed.ts

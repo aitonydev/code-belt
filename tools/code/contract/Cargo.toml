@@ -1,0 +1,24 @@
+[package]
+name = "code-contract"
+version = { workspace = true }
+description = "The types that callers of Code Belt rely on. The schema, the operation list and the TypeScript types in generated/ are made from them."
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license = "MIT"
+
+[package.metadata.ait]
+layer = "contract"
+
+[dependencies]
+ait-core.workspace = true
+specta.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+ait-test = { workspace = true, features = ["contract"] }

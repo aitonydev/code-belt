@@ -1,0 +1,5 @@
+stages:
+  - inputs:
+      image: logo.png
+  - steps:
+      'script name': prepare

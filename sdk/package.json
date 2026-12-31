@@ -1,0 +1,26 @@
+{
+  "dependencies": {
+    "effect": "4.2.0"
+  },
+  "description": "The typed TypeScript caller of every ait tool: generated types, schemas and operation tables per tool, a small core, and the transports that start a process. The files under generated/ are made by ait-test: do not edit them.",
+  "exports": {
+    "./*": "./generated/*/index.ts",
+    "./core": "./src/core/index.ts",
+    "./transport/script": {
+      "bun": "./src/transport/script.ts",
+      "default": "./src/transport/server-only.ts"
+    },
+    "./transport/serve": {
+      "bun": "./src/transport/serve.ts",
+      "default": "./src/transport/server-only.ts"
+    },
+    "./transport/spawn": {
+      "bun": "./src/transport/spawn.ts",
+      "default": "./src/transport/server-only.ts"
+    }
+  },
+  "name": "@ait/sdk",
+  "private": true,
+  "type": "module",
+  "version": "0.3.0"
+}

@@ -1,0 +1,12 @@
+[
+  [
+    "src/top.ts#lonelyTop",
+    "src/top.ts:1:17",
+    "src/top.ts:4:1"
+  ],
+  [
+    "src/assign.ts#counterTop",
+    "src/assign.ts:1:12",
+    "src/assign.ts:2:1"
+  ]
+]

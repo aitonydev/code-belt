@@ -1,0 +1,224 @@
+{
+  "symbol": {
+    "name": [
+      "greet"
+    ],
+    "declarations": [
+      {
+        "span": {
+          "file": "packages/core/src/named.ts",
+          "start": {
+            "line": 2,
+            "column": 17
+          },
+          "end": {
+            "line": 2,
+            "column": 22
+          }
+        },
+        "lineText": "export function greet(name: string): string {"
+      }
+    ]
+  },
+  "shown": [
+    {
+      "span": {
+        "file": "packages/core/src/named.ts",
+        "start": {
+          "line": 2,
+          "column": 17
+        },
+        "end": {
+          "line": 2,
+          "column": 22
+        }
+      },
+      "kind": "function",
+      "exported": true,
+      "signature": "export function greet(name: string): string",
+      "lines": {
+        "first": 2,
+        "last": 4
+      }
+    }
+  ],
+  "references": [
+    {
+      "span": {
+        "file": "packages/app/src/use-alias.ts",
+        "start": {
+          "line": 1,
+          "column": 10
+        },
+        "end": {
+          "line": 1,
+          "column": 15
+        }
+      },
+      "alias": null,
+      "lineText": "import { greet as hello } from '@fix/core';",
+      "role": "product",
+      "usage": "import_under_another_name",
+      "holder": null
+    },
+    {
+      "span": {
+        "file": "packages/app/src/use-alias.ts",
+        "start": {
+          "line": 3,
+          "column": 24
+        },
+        "end": {
+          "line": 3,
+          "column": 29
+        }
+      },
+      "alias": "hello",
+      "lineText": "export const greeting = hello('you');",
+      "role": "product",
+      "usage": "call",
+      "holder": {
+        "name": [
+          "greeting"
+        ],
+        "kind": "variable",
+        "lines": {
+          "first": 3,
+          "last": 3
+        }
+      }
+    }
+  ],
+  "others": [
+    {
+      "span": {
+        "file": "packages/app/src/other-greet.ts",
+        "start": {
+          "line": 2,
+          "column": 10
+        },
+        "end": {
+          "line": 2,
+          "column": 15
+        }
+      },
+      "verdict": {
+        "kind": "other_symbol",
+        "declaredAt": {
+          "file": "packages/app/src/other-greet.ts",
+          "start": {
+            "line": 2,
+            "column": 10
+          },
+          "end": {
+            "line": 2,
+            "column": 15
+          }
+        }
+      },
+      "lineText": "function greet(): number {"
+    },
+    {
+      "span": {
+        "file": "packages/app/src/polite.ts",
+        "start": {
+          "line": 4,
+          "column": 3
+        },
+        "end": {
+          "line": 4,
+          "column": 8
+        }
+      },
+      "verdict": {
+        "kind": "related_declaration"
+      },
+      "lineText": "  greet(name: string): string {"
+    },
+    {
+      "span": {
+        "file": "packages/core/src/named.ts",
+        "start": {
+          "line": 1,
+          "column": 4
+        },
+        "end": {
+          "line": 1,
+          "column": 9
+        }
+      },
+      "verdict": {
+        "kind": "not_code"
+      },
+      "lineText": "// greet says hello"
+    },
+    {
+      "span": {
+        "file": "packages/core/src/named.ts",
+        "start": {
+          "line": 2,
+          "column": 17
+        },
+        "end": {
+          "line": 2,
+          "column": 22
+        }
+      },
+      "lineText": "export function greet(name: string): string {",
+      "verdict": {
+        "kind": "declaration"
+      }
+    }
+  ],
+  "takeCare": [
+    {
+      "kind": "alias",
+      "name": "hello",
+      "at": {
+        "file": "packages/app/src/use-alias.ts",
+        "start": {
+          "line": 3,
+          "column": 24
+        },
+        "end": {
+          "line": 3,
+          "column": 29
+        }
+      }
+    }
+  ],
+  "limits": [
+    "computed_property_name",
+    "name_built_from_strings",
+    "consumer_outside_the_workspace",
+    "other_language",
+    "file_ignored_by_git"
+  ],
+  "snapshot": "0a1b2c3d",
+  "provider": {
+    "name": "tsrs",
+    "version": "7.1.0-beta"
+  },
+  "implementations": [],
+  "frameworkUses": [],
+  "next": {
+    "gap": "the full source of the selected declarations is not included in this answer",
+    "command": [
+      "code-belt",
+      "show",
+      "--request",
+      "-",
+      "--json"
+    ],
+    "request": {
+      "target": {
+        "kind": "symbol",
+        "file": "packages/core/src/named.ts",
+        "name": [
+          "greet"
+        ],
+        "line": 2
+      }
+    }
+  }
+}

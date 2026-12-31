@@ -1,0 +1,11 @@
+no: 1 reference to Store.snapshot
+answered: 1 reference · 1 other occurrence · 2 occurrences, all examined
+scope: workspace /work/app · symbol src/store.ts#Store.snapshot · the declaration on line 5
+references in product files: 1 in 1 file
+  src/main.ts
+    2:7  call  store.snapshot();
+no reference in test, generated, tooling files
+other occurrences:
+  src/store.ts
+    5:3  [declaration]  snapshot(): string;
+{END}

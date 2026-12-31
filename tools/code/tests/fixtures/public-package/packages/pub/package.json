@@ -1,0 +1,4 @@
+{
+  "name": "@fix/pub",
+  "exports": { ".": "./src/index.ts", "./*": "./src/*.ts" }
+}

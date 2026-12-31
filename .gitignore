@@ -1,0 +1,7 @@
+target/
+node_modules
+
+# Editor project folders
+.idea/
+.openidea/
+__pycache__/

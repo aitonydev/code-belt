@@ -1,0 +1,360 @@
+{
+  "source": "github/stack-graphs",
+  "repository": "https://github.com/github/stack-graphs",
+  "commit": "fcb7705d5b38ae13b3665a9b2c882e5a97243d44",
+  "license": "MIT OR Apache-2.0",
+  "root": "languages/tree-sitter-stack-graphs-typescript/test",
+  "oracle": "The full comma-separated defined assertion lists from the upstream Rust test harness. These are graph resolution-path nodes, including aliases; they are not the compiler definition-target relation exposed by code find --at.",
+  "population": {
+    "definedAssertions": 680,
+    "multiValueAssertions": 29,
+    "multiValueTargets": 67
+  },
+  "assertions": [
+    {
+      "file": "expressions/satisfies-type.ts",
+      "assertionLine": 6,
+      "query": "satisfies-type.ts:5:4",
+      "upstreamLines": [
+        3,
+        1
+      ]
+    },
+    {
+      "file": "modules/import-default-class-definition-type-and-expression.ts",
+      "assertionLine": 12,
+      "query": "ModB.ts:11:9",
+      "upstreamLines": [
+        9,
+        3
+      ]
+    },
+    {
+      "file": "modules/import-default-class-definition-type-and-expression.ts",
+      "assertionLine": 15,
+      "query": "ModB.ts:14:16",
+      "upstreamLines": [
+        9,
+        3
+      ]
+    },
+    {
+      "file": "modules/import-default-class-reference-type-and-expression.ts",
+      "assertionLine": 14,
+      "query": "ModB.ts:13:9",
+      "upstreamLines": [
+        11,
+        7
+      ]
+    },
+    {
+      "file": "modules/import-default-class-reference-type-and-expression.ts",
+      "assertionLine": 17,
+      "query": "ModB.ts:16:16",
+      "upstreamLines": [
+        11,
+        7,
+        3
+      ]
+    },
+    {
+      "file": "modules/import-default-enum-reference-type-and-expression.ts",
+      "assertionLine": 14,
+      "query": "ModB.ts:13:8",
+      "upstreamLines": [
+        11,
+        7,
+        3
+      ]
+    },
+    {
+      "file": "modules/import-default-enum-reference-type-and-expression.ts",
+      "assertionLine": 15,
+      "query": "ModB.ts:13:12",
+      "upstreamLines": [
+        11,
+        7
+      ]
+    },
+    {
+      "file": "modules/import-default-expression.ts",
+      "assertionLine": 12,
+      "query": "ModB.ts:11:3",
+      "upstreamLines": [
+        9,
+        3
+      ]
+    },
+    {
+      "file": "modules/import-default-interface.ts",
+      "assertionLine": 12,
+      "query": "ModB.ts:11:16",
+      "upstreamLines": [
+        9,
+        3
+      ]
+    },
+    {
+      "file": "modules/import-default-type.ts",
+      "assertionLine": 15,
+      "query": "ModB.ts:14:16",
+      "upstreamLines": [
+        12,
+        3,
+        6
+      ]
+    },
+    {
+      "file": "modules/import-directly-exported-variable.ts",
+      "assertionLine": 13,
+      "query": "ModB.ts:12:3",
+      "upstreamLines": [
+        9,
+        3
+      ]
+    },
+    {
+      "file": "modules/import-exports-class.ts",
+      "assertionLine": 14,
+      "query": "B.ts:13:8",
+      "upstreamLines": [
+        11,
+        3,
+        5
+      ]
+    },
+    {
+      "file": "modules/import-exports-class.ts",
+      "assertionLine": 15,
+      "query": "B.ts:13:16",
+      "upstreamLines": [
+        11,
+        3
+      ]
+    },
+    {
+      "file": "modules/import-exports-object.ts",
+      "assertionLine": 14,
+      "query": "ModB.ts:13:3",
+      "upstreamLines": [
+        11,
+        3
+      ]
+    },
+    {
+      "file": "modules/import-from-own-project-subdirectory.ts",
+      "assertionLine": 15,
+      "query": "ModB.ts:14:3",
+      "upstreamLines": [
+        11,
+        4
+      ]
+    },
+    {
+      "file": "modules/import-from-subdirectory.ts",
+      "assertionLine": 13,
+      "query": "ModB.ts:12:3",
+      "upstreamLines": [
+        9,
+        3
+      ]
+    },
+    {
+      "file": "modules/import-from-superdirectory.ts",
+      "assertionLine": 13,
+      "query": "B/ModB.ts:12:3",
+      "upstreamLines": [
+        9,
+        3
+      ]
+    },
+    {
+      "file": "modules/import-indirectly-exported-variable.ts",
+      "assertionLine": 13,
+      "query": "ModB.ts:12:10",
+      "upstreamLines": [
+        7,
+        3
+      ]
+    },
+    {
+      "file": "modules/import-indirectly-exported-variable.ts",
+      "assertionLine": 16,
+      "query": "ModB.ts:15:3",
+      "upstreamLines": [
+        12,
+        7,
+        3
+      ]
+    },
+    {
+      "file": "modules/import-via-index.ts",
+      "assertionLine": 13,
+      "query": "B/ModB.ts:12:3",
+      "upstreamLines": [
+        9,
+        3
+      ]
+    },
+    {
+      "file": "modules/import-via-superdirectory.ts",
+      "assertionLine": 13,
+      "query": "B/ModB.ts:12:3",
+      "upstreamLines": [
+        9,
+        3
+      ]
+    },
+    {
+      "file": "modules/reexport-as-object.ts",
+      "assertionLine": 14,
+      "query": "test.ts:13:4",
+      "upstreamLines": [
+        11,
+        7
+      ]
+    },
+    {
+      "file": "modules/rename-imported-directly-exported-variable.ts",
+      "assertionLine": 13,
+      "query": "ModB.ts:12:3",
+      "upstreamLines": [
+        9,
+        3
+      ]
+    },
+    {
+      "file": "modules/rename-imported-indirectly-exported-variable.ts",
+      "assertionLine": 13,
+      "query": "ModB.ts:12:10",
+      "upstreamLines": [
+        7,
+        3
+      ]
+    },
+    {
+      "file": "modules/rename-imported-indirectly-exported-variable.ts",
+      "assertionLine": 16,
+      "query": "ModB.ts:15:3",
+      "upstreamLines": [
+        12,
+        7,
+        3
+      ]
+    },
+    {
+      "file": "statements/reexport-of-variable.ts",
+      "assertionLine": 16,
+      "query": "ModC.ts:15:3",
+      "upstreamLines": [
+        13,
+        9,
+        3
+      ]
+    },
+    {
+      "file": "statements/rename-imported-default.ts",
+      "assertionLine": 12,
+      "query": "ModB.ts:11:3",
+      "upstreamLines": [
+        9,
+        3
+      ]
+    },
+    {
+      "file": "statements/renamed-reexport-of-default.ts",
+      "assertionLine": 16,
+      "query": "ModC.ts:15:3",
+      "upstreamLines": [
+        13,
+        9,
+        3
+      ]
+    },
+    {
+      "file": "statements/renamed-reexport-of-variable.ts",
+      "assertionLine": 16,
+      "query": "ModC.ts:15:3",
+      "upstreamLines": [
+        13,
+        9,
+        3
+      ]
+    }
+  ],
+  "nativeDefinitions": {
+    "relation": "Terminal native language-server definition targets, independently calibrated from the graph-path assertions; coordinates count characters from one, end exclusive.",
+    "provider": "tsrs 0.22.0-ts7.1.0-beta / TypeScript 7.1.0-beta",
+    "independentCompiler": "TypeScript 6.0.3 terminal file and starting-line relation from the retained compiler.json receipt; native full ranges independently queried over LSP.",
+    "cases": [
+      {
+        "file": "modules/import-default-expression.ts",
+        "query": "ModB.ts:11:3",
+        "targets": [
+          {
+            "file": "ModA.ts",
+            "start": {
+              "line": 3,
+              "column": 1
+            },
+            "end": {
+              "line": 5,
+              "column": 3
+            }
+          }
+        ]
+      },
+      {
+        "file": "modules/reexport-as-object.ts",
+        "query": "test.ts:13:4",
+        "targets": [
+          {
+            "file": "foo.ts",
+            "start": {
+              "line": 3,
+              "column": 1
+            },
+            "end": {
+              "line": 16,
+              "column": 1
+            }
+          }
+        ]
+      },
+      {
+        "file": "statements/rename-imported-default.ts",
+        "query": "ModB.ts:11:3",
+        "targets": [
+          {
+            "file": "ModA.ts",
+            "start": {
+              "line": 3,
+              "column": 1
+            },
+            "end": {
+              "line": 5,
+              "column": 3
+            }
+          }
+        ]
+      },
+      {
+        "file": "statements/renamed-reexport-of-default.ts",
+        "query": "ModC.ts:15:3",
+        "targets": [
+          {
+            "file": "ModA.ts",
+            "start": {
+              "line": 3,
+              "column": 1
+            },
+            "end": {
+              "line": 5,
+              "column": 3
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+yes: no reference to Store.snapshot in this workspace
+answered: 0 references · 1 other occurrence · 1 occurrence, all examined
+scope: workspace /work/app · symbol src/store.ts#Store.snapshot · the declaration on line 5
+other occurrences:
+  src/store.ts
+    5:3  [declaration]  snapshot(): string;
+{END}

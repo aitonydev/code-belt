@@ -1,0 +1,7 @@
+:root {
+  --theme: blue;
+}
+.card {
+  color: var(--theme);
+  background: url("page.html");
+}

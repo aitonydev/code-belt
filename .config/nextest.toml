@@ -1,0 +1,11 @@
+# `cargo nextest run` runs the tests that need nothing but Rust. The tests of a `process` or an
+# `acceptance` module start language servers, or read data that their variables name.
+[profile.default]
+default-filter = 'not (binary(process) | binary(acceptance) | test(/(^|::)(process|acceptance)::/))'
+fail-fast = false
+slow-timeout = { period = "30s", terminate-after = 4 }
+
+# Every test that is not a measurement. Install the tools that a test names first.
+[profile.push]
+inherits = "default"
+default-filter = 'not (binary(acceptance) | test(/(^|::)acceptance::/))'

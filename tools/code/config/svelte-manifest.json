@@ -1,0 +1,9 @@
+{
+  "name": "code-svelte-language-provider",
+  "version": "0.0.0",
+  "private": true,
+  "packageManager": "npm@12.2.3",
+  "dependencies": {
+    "svelte-language-server": "0.19.1"
+  }
+}

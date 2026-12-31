@@ -1,0 +1,11 @@
+[package]
+name = "nested-target-app"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+# Cargo keeps the `..` of this path in the target's source path, as a workspace of real
+# repositories does (`crates/cli/../../tests/...`).
+[[test]]
+name = "acceptance"
+path = "../../tests/acceptance/main.rs"

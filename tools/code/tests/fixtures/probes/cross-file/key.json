@@ -1,0 +1,6 @@
+{
+  "examined": ["src/use.ts"],
+  "sites": [
+    {"file": "src/use.ts", "line": 3, "column": 41, "class": "asserted", "source": "json_parse"}
+  ]
+}

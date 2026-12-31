@@ -1,0 +1,6 @@
+{
+  "targets": [
+    {"kind": "symbol", "file": "src/store.ts", "name": ["unusedThing"], "line": null},
+    {"kind": "symbol", "file": "src/store.ts", "name": ["used"], "line": null}
+  ]
+}

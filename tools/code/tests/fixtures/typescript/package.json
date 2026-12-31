@@ -1,0 +1,6 @@
+{
+  "name": "tsfix",
+  "private": true,
+  "workspaces": ["packages/*"],
+  "scripts": { "typecheck": "tsgo -b" }
+}

@@ -1,0 +1,78 @@
+{
+  "references": [
+    [
+      "src/store.ts:5:3",
+      null
+    ],
+    [
+      "src/user.ts:1:30",
+      "make"
+    ]
+  ],
+  "others": [
+    [
+      "src/store.ts:1:17",
+      {
+        "kind": "declaration"
+      }
+    ],
+    [
+      "src/store.ts:2:17",
+      {
+        "kind": "declaration"
+      }
+    ],
+    [
+      "src/user.ts:1:17",
+      {
+        "kind": "other_symbol",
+        "declaredAt": {
+          "file": "src/user.ts",
+          "start": {
+            "line": 1,
+            "column": 17
+          },
+          "end": {
+            "line": 1,
+            "column": 22
+          }
+        }
+      }
+    ],
+    [
+      "src/user.ts:7:9",
+      {
+        "kind": "other_symbol",
+        "declaredAt": {
+          "file": "src/other.ts",
+          "start": {
+            "line": 3,
+            "column": 1
+          },
+          "end": {
+            "line": 3,
+            "column": 6
+          }
+        }
+      }
+    ],
+    [
+      "src/user.ts:9:4",
+      {
+        "kind": "not_code"
+      }
+    ],
+    [
+      "src/user.ts:12:3",
+      {
+        "kind": "related_declaration"
+      }
+    ]
+  ],
+  "declarations": [
+    "src/store.ts:1:17",
+    "src/store.ts:2:17"
+  ],
+  "population": 8,
+  "deletable": false
+}

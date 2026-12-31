@@ -1,0 +1,30 @@
+{
+  "about": "Hand-checked calls of the Rust construct fixture, and where its trait members are implemented. Every place was read from the marked sources, a line and a column from 1 (every file is ASCII, so a column is a byte); no Carto answer and no language server generated these expectations. A call is a name that is called, directly or as a method, an associated function or a macro. The inline arguments of the format string in run_pipeline are uses of locals and are no call.",
+  "uses": {
+    "src/lib.rs#run_pipeline": {
+      "calls": [
+        { "at": "src/lib.rs:11:26", "usage": "call", "spelling": "new", "names": ["Square.new"], "declarations": ["src/shapes.rs:19:12"], "alias": null, "external": false },
+        { "at": "src/lib.rs:13:25", "usage": "call", "spelling": "area", "names": ["area"], "declarations": ["src/shapes.rs:2:8"], "alias": null, "external": false },
+        { "at": "src/lib.rs:13:45", "usage": "call", "spelling": "diagonal", "names": ["Square.diagonal"], "declarations": ["src/shapes.rs:23:12"], "alias": null, "external": false },
+        { "at": "src/lib.rs:14:25", "usage": "call", "spelling": "area", "names": ["area"], "declarations": ["src/shapes.rs:2:8"], "alias": null, "external": false },
+        { "at": "src/lib.rs:15:17", "usage": "call", "spelling": "salute", "names": ["welcome"], "declarations": ["src/greet.rs:2:8"], "alias": "salute", "external": false },
+        { "at": "src/lib.rs:16:25", "usage": "call", "spelling": "from", "names": [], "declarations": [], "alias": null, "external": true },
+        { "at": "src/lib.rs:17:36", "usage": "call", "spelling": "iter", "names": [], "declarations": [], "alias": null, "external": true },
+        { "at": "src/lib.rs:17:43", "usage": "call", "spelling": "map", "names": [], "declarations": [], "alias": null, "external": true },
+        { "at": "src/lib.rs:17:59", "usage": "call", "spelling": "area", "names": ["area"], "declarations": ["src/shapes.rs:2:8"], "alias": null, "external": false },
+        { "at": "src/lib.rs:17:69", "usage": "call", "spelling": "collect", "names": [], "declarations": [], "alias": null, "external": true },
+        { "at": "src/lib.rs:18:5", "usage": "call", "spelling": "format", "names": [], "declarations": [], "alias": null, "external": true },
+        { "at": "src/lib.rs:18:55", "usage": "call", "spelling": "label", "names": ["label"], "declarations": ["src/lib.rs:22:4"], "alias": null, "external": false }
+      ]
+    },
+    "src/lib.rs#label": {
+      "calls": [
+        { "at": "src/lib.rs:23:11", "usage": "call", "spelling": "name", "names": ["Named.name"], "declarations": ["src/shapes.rs:7:8"], "alias": null, "external": false }
+      ]
+    },
+    "src/lib.rs#leaf": { "calls": [] }
+  },
+  "implementations": {
+    "src/shapes.rs#Named.name": ["src/shapes.rs:29:8", "src/shapes.rs:35:8"]
+  }
+}

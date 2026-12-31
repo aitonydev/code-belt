@@ -1,0 +1,12 @@
+{
+  "name": "code-component-server",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The TypeScript server and Volar plugins that Code Belt admits for Vue, Astro and MDX files.",
+  "dependencies": {
+    "@astrojs/ts-plugin": "1.11.1",
+    "@mdx-js/typescript-plugin": "0.1.4",
+    "@vue/typescript-plugin": "3.4.3",
+    "typescript": "6.0.3"
+  }
+}

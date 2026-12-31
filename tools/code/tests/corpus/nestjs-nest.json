@@ -1,0 +1,124 @@
+{
+  "source": "nestjs/nest",
+  "commit": "f4ec6fd9ff3881a2d8cc724b1c99de6be27048d3",
+  "oracle": "Source locations read by hand before Code calls; four known positive class uses are a lower-bound key, not a complete repository reference oracle",
+  "definitions": [
+    {
+      "at": "integration/hello-world/src/hello/hello.service.ts:3:2",
+      "file": "packages/common/decorators/core/injectable.decorator.ts",
+      "line": 47
+    },
+    {
+      "at": "integration/hello-world/src/hello/hello.controller.ts:8:46",
+      "file": "integration/hello-world/src/hello/hello.service.ts",
+      "line": 4
+    },
+    {
+      "at": "integration/hello-world/src/hello/hello.controller.ts:10:4",
+      "file": "packages/common/decorators/http/request-mapping.decorator.ts",
+      "line": 57,
+      "knownGap": {
+        "file": "packages/common/decorators/http/request-mapping.decorator.ts",
+        "line": 34,
+        "column": 3,
+        "kind": "definition_not_placed",
+        "reason": "The provider also returns an anonymous arrow function, which the current declaration contract cannot name."
+      }
+    }
+  ],
+  "references": {
+    "target": "integration/hello-world/src/hello/hello.service.ts#HelloService",
+    "positive_files_lines": [
+      [
+        "integration/hello-world/src/hello/hello.controller.ts",
+        3
+      ],
+      [
+        "integration/hello-world/src/hello/hello.controller.ts",
+        8
+      ],
+      [
+        "integration/hello-world/src/hello/hello.module.ts",
+        3
+      ],
+      [
+        "integration/hello-world/src/hello/hello.module.ts",
+        8
+      ]
+    ]
+  },
+  "implicitCallbacks": [
+    {
+      "project": "sample/01-cats-app",
+      "target": "src/cats/cats.controller.ts#CatsController.findOne",
+      "declaration": { "line": 26, "column": 3 },
+      "decorators": [
+        { "line": 9, "column": 1 },
+        { "line": 10, "column": 1 },
+        { "line": 25, "column": 3 },
+        { "line": 27, "column": 5 }
+      ],
+      "mustNotConfirmAbsent": true,
+      "frameworkOracle": {
+        "package": "@nestjs/common",
+        "version": "12.6.2",
+        "method": "The native TypeScript 6.0.3 transpiler emitted the public sample with its legacy decorator/metadata options; Node 22.23.2 evaluated the unchanged controller and its local imports with the sample's production dependencies. No HTTP server was started.",
+        "classPathMetadata": "cats",
+        "methodPathMetadata": ":id",
+        "methodMetadata": 0,
+        "methodMeaning": "GET"
+      },
+      "positiveReferenceControl": {
+        "target": "src/cats/cats.controller.ts#CatsController.findAll",
+        "file": "src/cats/cats.controller.spec.ts",
+        "line": 32
+      },
+      "observedBefore": {
+        "codeSource": "928d5421211b7cf0e8feb7910f26daea946af4d3",
+        "outcome": "answered",
+        "references": 0,
+        "frameworkUses": 0,
+        "gaps": 0
+      },
+      "repairedBehavior": {
+        "outcome": "incomplete",
+        "gap": "no_verdict",
+        "deleteApply": "refused: delete_not_allowed",
+        "unchangedOriginalSampleFiles": 27,
+        "evidence": "tools/code/docs/evidence/2026-12-12-decorator-callback-safety.md"
+      },
+      "limits": "This checks registration metadata and deletion safety on a faithful sample copy, not live HTTP routing, all Nest decorators, repository-wide reference recall, or another operating system. Decorator syntax supplies a scoped gap, not a fabricated reference or runtime-use fact."
+    }
+  ],
+  "repository": "https://github.com/nestjs/nest",
+  "pinnedOn": "2026-12-12",
+  "license": "MIT",
+  "coverage": {
+    "definitionQuestions": 3,
+    "knownReferenceSites": 4,
+    "referenceOracle": "Only the four manually read sites are keyed. The key does not establish repository-wide reference recall, route execution or runtime DI-token resolution."
+  },
+  "setup": {
+    "sources": "Read-only checkout of the pinned commit; make a faithful tracked-source copy before dependency setup.",
+    "dependencyCommand": "npm ci --legacy-peer-deps --ignore-scripts --no-audit --no-fund",
+    "dependencySource": "CONTRIBUTING.md:166",
+    "sourceMayChange": false
+  },
+  "observed": {
+    "date": "2026-12-12",
+    "codeSource": "5e32041ccc63d5cc3bc51f87139155b8752083d6",
+    "definitions": {
+      "knownTargetsFound": 3,
+      "answered": 2,
+      "incomplete": 1
+    },
+    "references": {
+      "knownSitesFound": 4,
+      "returnedSites": 4,
+      "verdict": "answered",
+      "gaps": 0
+    },
+    "unchangedTrackedSourceFiles": 2830,
+    "limits": "Navigation was read-only on a faithful public-source copy with dependencies installed without scripts. No Nest application or runtime DI journey was run."
+  }
+}

@@ -1,0 +1,57 @@
+[
+  {
+    "kind": "unreadable_folder",
+    "folder": "src/locked",
+    "reason": "permission denied"
+  },
+  {
+    "kind": "methods_disagree",
+    "file": "src/store.ts",
+    "at": [
+      {
+        "line": 2,
+        "column": 17
+      }
+    ]
+  },
+  {
+    "kind": "methods_disagree",
+    "file": "src/user.ts",
+    "at": [
+      {
+        "line": 3,
+        "column": 1
+      },
+      {
+        "line": 8,
+        "column": 1
+      }
+    ]
+  },
+  {
+    "kind": "no_verdict",
+    "file": "src/user.ts",
+    "at": [
+      {
+        "line": 4,
+        "column": 1
+      }
+    ],
+    "reason": "the provider gave no definition for this identifier"
+  },
+  {
+    "kind": "no_verdict",
+    "file": "src/user.ts",
+    "at": [
+      {
+        "line": 5,
+        "column": 1
+      },
+      {
+        "line": 6,
+        "column": 1
+      }
+    ],
+    "reason": "no answer within 20000 ms"
+  }
+]

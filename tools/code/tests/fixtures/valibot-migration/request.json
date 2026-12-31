@@ -1,0 +1,391 @@
+{
+  "pattern": {
+    "language": "typescript",
+    "text": "$NS.string()",
+    "requires": [
+      {
+        "capture": "NS",
+        "module": "valibot"
+      }
+    ]
+  },
+  "replacement": "Schema.String",
+  "rules": [
+    {
+      "pattern": {
+        "language": "typescript",
+        "text": "$NS.number()",
+        "requires": [
+          {
+            "capture": "NS",
+            "module": "valibot"
+          }
+        ]
+      },
+      "replacement": "Schema.Number"
+    },
+    {
+      "pattern": {
+        "language": "typescript",
+        "text": "$NS.boolean()",
+        "requires": [
+          {
+            "capture": "NS",
+            "module": "valibot"
+          }
+        ]
+      },
+      "replacement": "Schema.Boolean"
+    },
+    {
+      "pattern": {
+        "language": "typescript",
+        "text": "$NS.unknown()",
+        "requires": [
+          {
+            "capture": "NS",
+            "module": "valibot"
+          }
+        ]
+      },
+      "replacement": "Schema.Unknown"
+    },
+    {
+      "pattern": {
+        "language": "typescript",
+        "text": "$NS.null()",
+        "requires": [
+          {
+            "capture": "NS",
+            "module": "valibot"
+          }
+        ]
+      },
+      "replacement": "Schema.Null"
+    },
+    {
+      "pattern": {
+        "language": "typescript",
+        "text": "$NS.array($X)",
+        "requires": [
+          {
+            "capture": "NS",
+            "module": "valibot"
+          }
+        ]
+      },
+      "replacement": "Schema.mutable(Schema.Array($X))"
+    },
+    {
+      "pattern": {
+        "language": "typescript",
+        "text": "$NS.object($X)",
+        "requires": [
+          {
+            "capture": "NS",
+            "module": "valibot"
+          }
+        ]
+      },
+      "replacement": "Schema.Struct($X)"
+    },
+    {
+      "pattern": {
+        "language": "typescript",
+        "text": "$NS.looseObject($X)",
+        "requires": [
+          {
+            "capture": "NS",
+            "module": "valibot"
+          }
+        ]
+      },
+      "replacement": "Schema.Struct($X)"
+    },
+    {
+      "pattern": {
+        "language": "typescript",
+        "text": "$NS.optional($X)",
+        "requires": [
+          {
+            "capture": "NS",
+            "module": "valibot"
+          }
+        ]
+      },
+      "replacement": "Schema.optional($X)"
+    },
+    {
+      "pattern": {
+        "language": "typescript",
+        "text": "$NS.nullable($X)",
+        "requires": [
+          {
+            "capture": "NS",
+            "module": "valibot"
+          }
+        ]
+      },
+      "replacement": "Schema.NullOr($X)"
+    },
+    {
+      "pattern": {
+        "language": "typescript",
+        "text": "$NS.nullish($X)",
+        "requires": [
+          {
+            "capture": "NS",
+            "module": "valibot"
+          }
+        ]
+      },
+      "replacement": "Schema.optional(Schema.NullOr($X))"
+    },
+    {
+      "pattern": {
+        "language": "typescript",
+        "text": "$NS.literal($X)",
+        "requires": [
+          {
+            "capture": "NS",
+            "module": "valibot"
+          }
+        ]
+      },
+      "replacement": "Schema.Literal($X)"
+    },
+    {
+      "pattern": {
+        "language": "typescript",
+        "text": "$NS.picklist($X)",
+        "requires": [
+          {
+            "capture": "NS",
+            "module": "valibot"
+          }
+        ]
+      },
+      "replacement": "Schema.Literals($X)"
+    },
+    {
+      "pattern": {
+        "language": "typescript",
+        "text": "$NS.record($K, $V)",
+        "requires": [
+          {
+            "capture": "NS",
+            "module": "valibot"
+          }
+        ]
+      },
+      "replacement": "Schema.Record($K, $V)"
+    },
+    {
+      "pattern": {
+        "language": "typescript",
+        "text": "$NS.union($X)",
+        "requires": [
+          {
+            "capture": "NS",
+            "module": "valibot"
+          }
+        ]
+      },
+      "replacement": "Schema.Union($X)"
+    },
+    {
+      "pattern": {
+        "language": "typescript",
+        "text": "$NS.variant($D, $X)",
+        "requires": [
+          {
+            "capture": "NS",
+            "module": "valibot"
+          }
+        ]
+      },
+      "replacement": "Schema.Union($X)"
+    },
+    {
+      "pattern": {
+        "language": "typescript",
+        "text": "$NS.lazy($X)",
+        "requires": [
+          {
+            "capture": "NS",
+            "module": "valibot"
+          }
+        ]
+      },
+      "replacement": "Schema.suspend($X)"
+    },
+    {
+      "pattern": {
+        "language": "typescript",
+        "text": "$NS.safeParse($S, $R)",
+        "requires": [
+          {
+            "capture": "NS",
+            "module": "valibot"
+          }
+        ]
+      },
+      "replacement": "safeParse($S, $R)"
+    },
+    {
+      "pattern": {
+        "language": "typescript",
+        "text": "$NS.parse($S, $R)",
+        "requires": [
+          {
+            "capture": "NS",
+            "module": "valibot"
+          }
+        ]
+      },
+      "replacement": "Schema.decodeUnknownSync($S)($R)"
+    },
+    {
+      "pattern": {
+        "language": "typescript",
+        "text": "$NS.is($S, $R)",
+        "requires": [
+          {
+            "capture": "NS",
+            "module": "valibot"
+          }
+        ]
+      },
+      "replacement": "Schema.is($S)($R)"
+    },
+    {
+      "pattern": {
+        "language": "typescript",
+        "text": "type T = $NS.InferOutput<$X>",
+        "requires": [
+          {
+            "capture": "NS",
+            "module": "valibot"
+          }
+        ],
+        "selector": "generic_type"
+      },
+      "replacement": "Schema.Schema.Type<$X>"
+    },
+    {
+      "pattern": {
+        "language": "typescript",
+        "text": "type T = $NS.GenericSchema<$X>",
+        "requires": [
+          {
+            "capture": "NS",
+            "module": "valibot"
+          }
+        ],
+        "selector": "generic_type"
+      },
+      "replacement": "Schema.Codec<$X>"
+    },
+    {
+      "pattern": {
+        "language": "typescript",
+        "text": "$NS.pipe($S, $$$A)",
+        "requires": [
+          {
+            "capture": "NS",
+            "module": "valibot"
+          }
+        ]
+      },
+      "replacement": "$S.pipe(Schema.check($$$A))"
+    },
+    {
+      "pattern": {
+        "language": "typescript",
+        "text": "$NS.integer()",
+        "requires": [
+          {
+            "capture": "NS",
+            "module": "valibot"
+          }
+        ]
+      },
+      "replacement": "Schema.isInt()"
+    },
+    {
+      "pattern": {
+        "language": "typescript",
+        "text": "$NS.finite()",
+        "requires": [
+          {
+            "capture": "NS",
+            "module": "valibot"
+          }
+        ]
+      },
+      "replacement": "Schema.isFinite()"
+    },
+    {
+      "pattern": {
+        "language": "typescript",
+        "text": "$NS.minValue($N)",
+        "requires": [
+          {
+            "capture": "NS",
+            "module": "valibot"
+          }
+        ]
+      },
+      "replacement": "Schema.isGreaterThanOrEqualTo($N)"
+    },
+    {
+      "pattern": {
+        "language": "typescript",
+        "text": "$NS.maxValue($N)",
+        "requires": [
+          {
+            "capture": "NS",
+            "module": "valibot"
+          }
+        ]
+      },
+      "replacement": "Schema.isLessThanOrEqualTo($N)"
+    },
+    {
+      "pattern": {
+        "language": "typescript",
+        "text": "$NS.minLength($N)",
+        "requires": [
+          {
+            "capture": "NS",
+            "module": "valibot"
+          }
+        ]
+      },
+      "replacement": "Schema.isMinLength($N)"
+    },
+    {
+      "pattern": {
+        "language": "typescript",
+        "text": "$NS.maxLength($N)",
+        "requires": [
+          {
+            "capture": "NS",
+            "module": "valibot"
+          }
+        ]
+      },
+      "replacement": "Schema.isMaxLength($N)"
+    },
+    {
+      "pattern": {
+        "language": "typescript",
+        "text": "import * as v from \"valibot\"",
+        "requires": []
+      },
+      "replacement": "import { Schema } from \"effect\";"
+    }
+  ],
+  "scope": "src",
+  "apply": true
+}

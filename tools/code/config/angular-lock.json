@@ -1,0 +1,53 @@
+{
+  "name": "code-angular-language-server",
+  "version": "0.0.0",
+  "lockfileVersion": 3,
+  "requires": true,
+  "packages": {
+    "": {
+      "name": "code-angular-language-server",
+      "version": "0.0.0",
+      "dependencies": {
+        "@angular/language-server": "22.4.0-next.1"
+      }
+    },
+    "node_modules/@angular/language-server": {
+      "version": "22.4.0-next.1",
+      "resolved": "https://registry.npmjs.org/@angular/language-server/-/language-server-22.4.0-next.1.tgz",
+      "integrity": "sha512-pH70IfGrU1ezsQwlV+MRtfatxqN3rjXadAGnU+7Gwsm5IBAaLgYKId2zsYTTTKL392EXzGe0jU6Qf4lQHajPBA==",
+      "license": "MIT",
+      "dependencies": {
+        "@angular/language-service": "22.4.0-next.1",
+        "typescript": "6.0.3"
+      },
+      "bin": {
+        "ngserver": "bin/ngserver"
+      },
+      "engines": {
+        "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
+      }
+    },
+    "node_modules/@angular/language-service": {
+      "version": "22.4.0-next.1",
+      "resolved": "https://registry.npmjs.org/@angular/language-service/-/language-service-22.4.0-next.1.tgz",
+      "integrity": "sha512-ECvoUQDLBC3A97B9qIyGvEr+XJdfKjtR9xHZdttv20iUbadEdY0TxYGtR5bzD/gWs/10Vf5f3BP4mvW/3hdYAA==",
+      "license": "MIT",
+      "engines": {
+        "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
+      }
+    },
+    "node_modules/typescript": {
+      "version": "6.0.3",
+      "resolved": "https://registry.npmjs.org/typescript/-/typescript-6.0.3.tgz",
+      "integrity": "sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==",
+      "license": "Apache-2.0",
+      "bin": {
+        "tsc": "bin/tsc",
+        "tsserver": "bin/tsserver"
+      },
+      "engines": {
+        "node": ">=14.17"
+      }
+    }
+  }
+}

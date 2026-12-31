@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "description": "Installs what the TypeScript client of Code Belt and its recipes import: run `bun install` here.",
+  "workspaces": ["sdk"]
+}

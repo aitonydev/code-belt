@@ -1,0 +1,173 @@
+{
+  "questions": [
+    {
+      "id": "Q1-makeStore",
+      "target": {
+        "file": "packages/core/src/store.ts",
+        "marker": "decl-makeStore"
+      },
+      "sites": [
+        {
+          "id": "decl-makeStore",
+          "file": "packages/core/src/store.ts",
+          "klass": "decl"
+        },
+        {
+          "id": "makeStore-barrel",
+          "file": "packages/core/src/index.ts",
+          "klass": "static"
+        },
+        {
+          "id": "makeStore-gen-import",
+          "file": "packages/core/src/generated/api.gen.ts",
+          "klass": "static"
+        },
+        {
+          "id": "makeStore-gen-call",
+          "file": "packages/core/src/generated/api.gen.ts",
+          "klass": "static"
+        },
+        {
+          "id": "makeStore-app-import",
+          "file": "packages/app/src/main.ts",
+          "klass": "static"
+        },
+        {
+          "id": "makeStore-app-call",
+          "file": "packages/app/src/main.ts",
+          "klass": "static"
+        },
+        {
+          "id": "makeStore-alias-import",
+          "file": "packages/app/src/dynamic.ts",
+          "klass": "static"
+        },
+        {
+          "id": "makeStore-alias-call",
+          "file": "packages/app/src/dynamic.ts",
+          "klass": "static"
+        },
+        {
+          "id": "makeStore-js-import",
+          "file": "packages/app/src/legacy.js",
+          "klass": "static"
+        },
+        {
+          "id": "makeStore-js-call",
+          "file": "packages/app/src/legacy.js",
+          "klass": "static"
+        },
+        {
+          "id": "makeStore-test-import",
+          "file": "packages/core/src/store.test.ts",
+          "klass": "excluded"
+        },
+        {
+          "id": "makeStore-test-call",
+          "file": "packages/core/src/store.test.ts",
+          "klass": "excluded"
+        },
+        {
+          "id": "makeStore-tools-import",
+          "file": "tools/report.ts",
+          "klass": "orphan"
+        },
+        {
+          "id": "makeStore-tools-call",
+          "file": "tools/report.ts",
+          "klass": "orphan"
+        },
+        {
+          "id": "makeStore-scripts-import",
+          "file": "scripts/seed.ts",
+          "klass": "unowned"
+        },
+        {
+          "id": "makeStore-scripts-call",
+          "file": "scripts/seed.ts",
+          "klass": "unowned"
+        },
+        {
+          "id": "makeStore-key",
+          "file": "packages/core/src/store.test.ts",
+          "klass": "keyish"
+        },
+        {
+          "id": "makeStore-key-app",
+          "file": "packages/app/src/dynamic.ts",
+          "klass": "keyish"
+        }
+      ],
+      "note": "build(...) in dynamic.ts is an alias binding: the alias-import specifier is the static reference of makeStore; the later build() call is a reference to the alias, not to makeStore, in TypeScript's own find-references model."
+    },
+    {
+      "id": "Q2-Store.snapshot",
+      "target": {
+        "file": "packages/core/src/store.ts",
+        "marker": "decl-store-snapshot"
+      },
+      "sites": [
+        {
+          "id": "decl-store-snapshot",
+          "file": "packages/core/src/store.ts",
+          "klass": "decl"
+        },
+        {
+          "id": "store-snapshot-gen",
+          "file": "packages/core/src/generated/api.gen.ts",
+          "klass": "static"
+        },
+        {
+          "id": "store-snapshot-app",
+          "file": "packages/app/src/main.ts",
+          "klass": "static"
+        },
+        {
+          "id": "store-snapshot-js",
+          "file": "packages/app/src/legacy.js",
+          "klass": "static"
+        },
+        {
+          "id": "store-snapshot-test",
+          "file": "packages/core/src/store.test.ts",
+          "klass": "excluded"
+        },
+        {
+          "id": "store-snapshot-tools",
+          "file": "tools/report.ts",
+          "klass": "orphan"
+        },
+        {
+          "id": "store-snapshot-dynamic",
+          "file": "packages/app/src/dynamic.ts",
+          "klass": "dynamic"
+        },
+        {
+          "id": "decl-iface-snapshot",
+          "file": "packages/core/src/store.ts",
+          "klass": "family"
+        },
+        {
+          "id": "decl-cache-snapshot",
+          "file": "packages/core/src/cache.ts",
+          "klass": "family"
+        },
+        {
+          "id": "cache-snapshot-1",
+          "file": "packages/core/src/cache.ts",
+          "klass": "family"
+        },
+        {
+          "id": "cache-snapshot-app",
+          "file": "packages/app/src/main.ts",
+          "klass": "family"
+        }
+      ],
+      "callersExclude": [
+        "cache-snapshot-1",
+        "cache-snapshot-app"
+      ],
+      "note": "Store.snapshot and Cache.snapshot both implement Snapshotter.snapshot. TypeScript's find-references on the class member may legitimately include the interface member declaration; the planted Cache call sites are the forbidden name-only matches."
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+[package]
+name = "carto-rust-constructs"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+# Its own workspace: the fixture is copied out of this repository before any server reads it.
+[workspace]

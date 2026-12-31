@@ -1,0 +1,479 @@
+{
+  "schema": "ait.program-catalog/1",
+  "tools": [
+    {
+      "name": "cargo-fallow",
+      "version": "0.8.0",
+      "files": {
+        "linux_x64": {
+          "url": "https://github.com/fallow-rs/cargo-fallow/releases/download/v0.8.0/cargo-fallow-0.8.0-x86_64-unknown-linux-musl.tar.gz",
+          "sha256": "edaee1e58271248a1bae5d226f4eb946fc958d880bdeadd7f71c3c3fc1759ebe",
+          "bytes": 4262941,
+          "program": "cargo-fallow-0.8.0-x86_64-unknown-linux-musl/cargo-fallow",
+          "form": "tar.gz"
+        },
+        "macos_arm64": {
+          "url": "https://github.com/fallow-rs/cargo-fallow/releases/download/v0.8.0/cargo-fallow-0.8.0-aarch64-apple-darwin.tar.gz",
+          "sha256": "0284381bde0e38fc44837836db36e5ac44f02c32aec11519eaefcc357a243303",
+          "bytes": 3638267,
+          "program": "cargo-fallow-0.8.0-aarch64-apple-darwin/cargo-fallow",
+          "form": "tar.gz"
+        }
+      }
+    },
+    {
+      "name": "fallow",
+      "version": "4.1.0",
+      "files": {
+        "linux_x64": {
+          "url": "https://github.com/fallow-rs/fallow/releases/download/v4.1.0/fallow-x86_64-unknown-linux-gnu.tar.gz",
+          "sha256": "b92424ce28301890cc93abbd051be8fdbf58fd6a314a6e5fc489339b24bdf753",
+          "bytes": 78774068,
+          "program": "fallow",
+          "form": "tar.gz"
+        },
+        "macos_arm64": {
+          "url": "https://github.com/fallow-rs/fallow/releases/download/v4.1.0/fallow-aarch64-apple-darwin.tar.gz",
+          "sha256": "25b930f0265e315a547b95fe14002e2d4363e56d0ce04979272bbde1e7ef8334",
+          "bytes": 68551261,
+          "program": "fallow",
+          "form": "tar.gz"
+        }
+      }
+    },
+    {
+      "name": "fta",
+      "version": "3.2.0",
+      "files": {
+        "linux_x64": {
+          "url": "https://github.com/sgb-io/fta/releases/download/v3.2.0/fta-x86_64-unknown-linux-musl.tar.gz",
+          "sha256": "75f5df3afde87e08945402476e240ea4f93de60bfd88e423580e1ab4889f5217",
+          "bytes": 2222786,
+          "program": "fta",
+          "form": "tar.gz"
+        },
+        "macos_arm64": {
+          "url": "https://github.com/sgb-io/fta/releases/download/v3.2.0/fta-aarch64-apple-darwin.tar.gz",
+          "sha256": "83cf8449978e58da107e853fdea898d6ebb246b4df8d02c068dc53c312f9f3ce",
+          "bytes": 1907225,
+          "program": "fta",
+          "form": "tar.gz"
+        }
+      }
+    },
+    {
+      "name": "ast-grep",
+      "version": "0.51.4",
+      "files": {
+        "linux_x64": {
+          "url": "https://github.com/ast-grep/ast-grep/releases/download/0.51.4/app-x86_64-unknown-linux-gnu.zip",
+          "sha256": "d45e3e09868fe7feda84a8d3ea507529c651b5a251e4a39b628a4030180b02e1",
+          "bytes": 9141194,
+          "program": "ast-grep",
+          "form": "zip"
+        },
+        "macos_arm64": {
+          "url": "https://github.com/ast-grep/ast-grep/releases/download/0.51.4/app-aarch64-apple-darwin.zip",
+          "sha256": "84f40ecf1732d4c3adf62a1a5e4b4d02f825f05cf82acdfcd71a85e7100fea2c",
+          "bytes": 8911538,
+          "program": "ast-grep",
+          "form": "zip"
+        }
+      }
+    },
+    {
+      "name": "gitleaks",
+      "version": "8.30.1",
+      "files": {
+        "linux_x64": {
+          "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz",
+          "sha256": "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb",
+          "bytes": 8230402,
+          "program": "gitleaks",
+          "form": "tar.gz"
+        },
+        "macos_arm64": {
+          "url": "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_darwin_arm64.tar.gz",
+          "sha256": "b40ab0ae55c505963e365f271a8d3846efbc170aa17f2607f13df610a9aeb6a5",
+          "bytes": 7897593,
+          "program": "gitleaks",
+          "form": "tar.gz"
+        }
+      }
+    },
+    {
+      "name": "cargo-deny",
+      "version": "0.22.3",
+      "files": {
+        "linux_x64": {
+          "url": "https://github.com/EmbarkStudios/cargo-deny/releases/download/0.22.3/cargo-deny-0.22.3-x86_64-unknown-linux-musl.tar.gz",
+          "sha256": "f035cdae94653ba549241b4ef9e442b35649e9f7f5c1ee462381571763a9ff8c",
+          "bytes": 5046992,
+          "program": "cargo-deny-0.22.3-x86_64-unknown-linux-musl/cargo-deny",
+          "form": "tar.gz"
+        },
+        "macos_arm64": {
+          "url": "https://github.com/EmbarkStudios/cargo-deny/releases/download/0.22.3/cargo-deny-0.22.3-aarch64-apple-darwin.tar.gz",
+          "sha256": "be9bf38764d7b87998a27cd1897e507161bd6ac18fca12609cb292b6853ba4c9",
+          "bytes": 4617757,
+          "program": "cargo-deny-0.22.3-aarch64-apple-darwin/cargo-deny",
+          "form": "tar.gz"
+        }
+      }
+    },
+    {
+      "name": "cargo-nextest",
+      "version": "0.9.155",
+      "files": {
+        "linux_x64": {
+          "url": "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.155/cargo-nextest-0.9.155-x86_64-unknown-linux-musl.tar.gz",
+          "sha256": "1fa5aff4abf87311a070010485aed1d71758181e6d520b9077558b0b2474ea64",
+          "bytes": 10046701,
+          "program": "cargo-nextest",
+          "form": "tar.gz"
+        },
+        "macos_arm64": {
+          "url": "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.155/cargo-nextest-0.9.155-universal-apple-darwin.tar.gz",
+          "sha256": "af610191a52cf5a939385b49f5bdb2eea2800235a19ec71ea2a0e4e34fe0fec2",
+          "bytes": 17369986,
+          "program": "cargo-nextest",
+          "form": "tar.gz"
+        }
+      }
+    },
+    {
+      "name": "bun-quality",
+      "version": "1.5.0",
+      "files": {
+        "linux_x64": {
+          "url": "https://registry.npmjs.org/@oven/bun-linux-x64/-/bun-linux-x64-1.5.0.tgz",
+          "sha256": "ad27ca7de655a39872dbc6827bb41cd1bdc321eeeacb6d84861d28908784f7b6",
+          "bytes": 80756368,
+          "program": "package/bin/bun",
+          "form": "tar.gz"
+        },
+        "macos_arm64": {
+          "url": "https://registry.npmjs.org/@oven/bun-darwin-aarch64/-/bun-darwin-aarch64-1.5.0.tgz",
+          "sha256": "e3d35bfaf0357970b42e86afecd4d7fce02a9be7e3b3434de5de71fec75f2f9e",
+          "bytes": 69942965,
+          "program": "package/bin/bun",
+          "form": "tar.gz"
+        }
+      }
+    },
+    {
+      "name": "code-node",
+      "version": "22.23.2",
+      "files": {
+        "linux_x64": {
+          "url": "https://nodejs.org/dist/v22.23.2/node-v22.23.2-linux-x64.tar.gz",
+          "sha256": "b294a556e639d64338823920e5866c21c02741742d2e1529ee1a225c1ec9252a",
+          "bytes": 56851233,
+          "program": "node-v22.23.2-linux-x64/bin/node",
+          "form": "tar.gz"
+        },
+        "macos_arm64": {
+          "url": "https://nodejs.org/dist/v22.23.2/node-v22.23.2-darwin-arm64.tar.gz",
+          "sha256": "61130f394c1630d211dd50aecc4353d379480f36d3ac913cd85dbba1aed585c6",
+          "bytes": 50068815,
+          "program": "node-v22.23.2-darwin-arm64/bin/node",
+          "form": "tar.gz"
+        }
+      }
+    }
+  ],
+  "superseded": [
+    {
+      "name": "cargo-fallow",
+      "version": "0.3.0",
+      "files": {
+        "linux_x64": {
+          "url": "https://github.com/fallow-rs/cargo-fallow/releases/download/v0.3.0/cargo-fallow-0.3.0-x86_64-unknown-linux-musl.tar.gz",
+          "sha256": "1dc2635dc9158c56bf09c2821a34ad122dea2082b593e180102952b000a3b33b",
+          "bytes": 3245392,
+          "program": "cargo-fallow-0.3.0-x86_64-unknown-linux-musl/cargo-fallow",
+          "form": "tar.gz"
+        },
+        "macos_arm64": {
+          "url": "https://github.com/fallow-rs/cargo-fallow/releases/download/v0.3.0/cargo-fallow-0.3.0-aarch64-apple-darwin.tar.gz",
+          "sha256": "211fb364c5fdfe50623bd5473430a3e62387d4e2d98d0eaef0be7ae8f07dc184",
+          "bytes": 2794748,
+          "program": "cargo-fallow-0.3.0-aarch64-apple-darwin/cargo-fallow",
+          "form": "tar.gz"
+        }
+      }
+    },
+    {
+      "name": "cargo-deny",
+      "version": "0.20.2",
+      "files": {
+        "linux_x64": {
+          "url": "https://github.com/EmbarkStudios/cargo-deny/releases/download/0.20.2/cargo-deny-0.20.2-x86_64-unknown-linux-musl.tar.gz",
+          "sha256": "9f12ed4c49936e09b48bf862b595cde2fe64fcbd9d74dfacac6131ca824c8d5f",
+          "bytes": 4936832,
+          "program": "cargo-deny-0.20.2-x86_64-unknown-linux-musl/cargo-deny",
+          "form": "tar.gz"
+        },
+        "macos_arm64": {
+          "url": "https://github.com/EmbarkStudios/cargo-deny/releases/download/0.20.2/cargo-deny-0.20.2-aarch64-apple-darwin.tar.gz",
+          "sha256": "fe67d82a10d8597a3549364cb733a3f9cc1bfff9031b7ae46384a9f2a72090c3",
+          "bytes": 4517865,
+          "program": "cargo-deny-0.20.2-aarch64-apple-darwin/cargo-deny",
+          "form": "tar.gz"
+        }
+      }
+    },
+    {
+      "name": "ast-grep",
+      "version": "0.45.3",
+      "files": {
+        "linux_x64": {
+          "url": "https://github.com/ast-grep/ast-grep/releases/download/0.45.3/app-x86_64-unknown-linux-gnu.zip",
+          "sha256": "f8ac830881339d1edee6b2652f54798c0f4da5a827f2db38a08ee31117783ce8",
+          "bytes": 8126910,
+          "program": "ast-grep",
+          "form": "zip"
+        },
+        "macos_arm64": {
+          "url": "https://github.com/ast-grep/ast-grep/releases/download/0.45.3/app-aarch64-apple-darwin.zip",
+          "sha256": "6d2279dea5bea2ad79c66ea93f5fe54ba926e398a8a26de76c56db68fe59eac6",
+          "bytes": 7984727,
+          "program": "ast-grep",
+          "form": "zip"
+        }
+      }
+    },
+    {
+      "name": "fallow",
+      "version": "3.40.0",
+      "files": {
+        "linux_x64": {
+          "url": "https://github.com/fallow-rs/fallow/releases/download/v3.40.0/fallow-x86_64-unknown-linux-gnu.tar.gz",
+          "sha256": "1cc8ddd73c27c41edc4c402dcde27b86760ebc8f95bd893c2d1e2d490015b2cb",
+          "bytes": 49996686,
+          "program": "fallow",
+          "form": "tar.gz"
+        },
+        "macos_arm64": {
+          "url": "https://github.com/fallow-rs/fallow/releases/download/v3.40.0/fallow-aarch64-apple-darwin.tar.gz",
+          "sha256": "2f51db7029dd8a42870c05dae2b00e5a2640d3ed45482cff6ec05c96cf853360",
+          "bytes": 42826764,
+          "program": "fallow",
+          "form": "tar.gz"
+        }
+      }
+    },
+    {
+      "name": "bun-quality",
+      "version": "1.4.5-canary.20261204.1",
+      "files": {
+        "linux_x64": {
+          "url": "https://registry.npmjs.org/@oven/bun-linux-x64/-/bun-linux-x64-1.4.5-canary.20261204.1.tgz",
+          "sha256": "b34f1b485ca85abed9191150b7ef5df302119d35022a0dacf2136d84585c148d",
+          "bytes": 79983378,
+          "program": "package/bin/bun",
+          "form": "tar.gz"
+        },
+        "macos_arm64": {
+          "url": "https://registry.npmjs.org/@oven/bun-darwin-aarch64/-/bun-darwin-aarch64-1.4.5-canary.20261204.1.tgz",
+          "sha256": "fedce4fcf993ac749cfe953c9bfb55223e4ee9171dc26c03e7a0741bc233c819",
+          "bytes": 69965380,
+          "program": "package/bin/bun",
+          "form": "tar.gz"
+        }
+      }
+    },
+    {
+      "name": "bun-quality",
+      "version": "1.4.3-canary.20261017.1",
+      "files": {
+        "linux_x64": {
+          "url": "https://registry.npmjs.org/@oven/bun-linux-x64/-/bun-linux-x64-1.4.3-canary.20261017.1.tgz",
+          "sha256": "4a689f69c28da01562fe0b580bfbe055452a676b2b1fba4d0746e91c21e56ce0",
+          "bytes": 51563516,
+          "program": "package/bin/bun",
+          "form": "tar.gz"
+        },
+        "macos_arm64": {
+          "url": "https://registry.npmjs.org/@oven/bun-darwin-aarch64/-/bun-darwin-aarch64-1.4.3-canary.20261017.1.tgz",
+          "sha256": "8c475938d0e61743f401e418be409d333f4bf991acb1b16fefa7a85ca774a80a",
+          "bytes": 41156222,
+          "program": "package/bin/bun",
+          "form": "tar.gz"
+        }
+      }
+    },
+    {
+      "name": "fallow",
+      "version": "3.53.0",
+      "files": {
+        "linux_x64": {
+          "url": "https://github.com/fallow-rs/fallow/releases/download/v3.53.0/fallow-x86_64-unknown-linux-gnu.tar.gz",
+          "sha256": "c39ca3dfa8479c714e33980844ccd5de26ff5d0344424980d46037ee87f3d814",
+          "bytes": 59857030,
+          "program": "fallow",
+          "form": "tar.gz"
+        },
+        "macos_arm64": {
+          "url": "https://github.com/fallow-rs/fallow/releases/download/v3.53.0/fallow-aarch64-apple-darwin.tar.gz",
+          "sha256": "8e37eabe6bc3a4cc6d350c290d2b93c8b5136d7158a436923c732c483430e267",
+          "bytes": 51776292,
+          "program": "fallow",
+          "form": "tar.gz"
+        }
+      }
+    },
+    {
+      "name": "cargo-fallow",
+      "version": "0.5.0",
+      "files": {
+        "linux_x64": {
+          "url": "https://github.com/fallow-rs/cargo-fallow/releases/download/v0.5.0/cargo-fallow-0.5.0-x86_64-unknown-linux-musl.tar.gz",
+          "sha256": "02963c30946235bef6b524236b6951be4ab0d435f1b386bf0a8bf35196e021f4",
+          "bytes": 3435605,
+          "program": "cargo-fallow-0.5.0-x86_64-unknown-linux-musl/cargo-fallow",
+          "form": "tar.gz"
+        },
+        "macos_arm64": {
+          "url": "https://github.com/fallow-rs/cargo-fallow/releases/download/v0.5.0/cargo-fallow-0.5.0-aarch64-apple-darwin.tar.gz",
+          "sha256": "e8a8253ac93788e9d90dc90615d38cb194ff9d7a0e0d32fd295464aa2c4bae8f",
+          "bytes": 2907111,
+          "program": "cargo-fallow-0.5.0-aarch64-apple-darwin/cargo-fallow",
+          "form": "tar.gz"
+        }
+      }
+    },
+    {
+      "name": "fallow",
+      "version": "3.55.0",
+      "files": {
+        "linux_x64": {
+          "url": "https://github.com/fallow-rs/fallow/releases/download/v3.55.0/fallow-x86_64-unknown-linux-gnu.tar.gz",
+          "sha256": "6ff95deefe04b27abe5747ba2e73939399d45fcfa43f1592ee317ac152f7ff00",
+          "bytes": 64162982,
+          "program": "fallow",
+          "form": "tar.gz"
+        },
+        "macos_arm64": {
+          "url": "https://github.com/fallow-rs/fallow/releases/download/v3.55.0/fallow-aarch64-apple-darwin.tar.gz",
+          "sha256": "aa3a2c11d372de52e7c9895161d13870cadf9ea6139cd1fc965d55a4e26e984b",
+          "bytes": 56349475,
+          "program": "fallow",
+          "form": "tar.gz"
+        }
+      }
+    },
+    {
+      "name": "ast-grep",
+      "version": "0.51.3",
+      "files": {
+        "linux_x64": {
+          "url": "https://github.com/ast-grep/ast-grep/releases/download/0.51.3/app-x86_64-unknown-linux-gnu.zip",
+          "sha256": "22803eb0c5bf83164fb7fd76d4721d355ecf0c8466ef47342c1ec7d80897ca47",
+          "bytes": 9159525,
+          "program": "ast-grep",
+          "form": "zip"
+        },
+        "macos_arm64": {
+          "url": "https://github.com/ast-grep/ast-grep/releases/download/0.51.3/app-aarch64-apple-darwin.zip",
+          "sha256": "7954eab1e2803d1485f263377be7f359db6d3915312b5d773cd575eb009330b1",
+          "bytes": 8795569,
+          "program": "ast-grep",
+          "form": "zip"
+        }
+      }
+    },
+    {
+      "name": "cargo-nextest",
+      "version": "0.9.152",
+      "files": {
+        "linux_x64": {
+          "url": "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.152/cargo-nextest-0.9.152-x86_64-unknown-linux-musl.tar.gz",
+          "sha256": "521c5f790ed07ee69d0a88403d9d86a8c8ab27977f12fc73f22aa4e7e14a0f71",
+          "bytes": 10009996,
+          "program": "cargo-nextest",
+          "form": "tar.gz"
+        },
+        "macos_arm64": {
+          "url": "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.152/cargo-nextest-0.9.152-universal-apple-darwin.tar.gz",
+          "sha256": "2fadf57df4243e691f088ee3bff4f4ab9af16da0c95a1db84b5cb1685e098a76",
+          "bytes": 17256724,
+          "program": "cargo-nextest",
+          "form": "tar.gz"
+        }
+      }
+    },
+    {
+      "name": "cargo-fallow",
+      "version": "0.7.0",
+      "files": {
+        "linux_x64": {
+          "url": "https://github.com/fallow-rs/cargo-fallow/releases/download/v0.7.0/cargo-fallow-0.7.0-x86_64-unknown-linux-musl.tar.gz",
+          "sha256": "6c1ea942c4afe866ca19fd1fced84e622821c12a35fae2f07e6205d8ed2a1187",
+          "bytes": 3751013,
+          "program": "cargo-fallow-0.7.0-x86_64-unknown-linux-musl/cargo-fallow",
+          "form": "tar.gz"
+        },
+        "macos_arm64": {
+          "url": "https://github.com/fallow-rs/cargo-fallow/releases/download/v0.7.0/cargo-fallow-0.7.0-aarch64-apple-darwin.tar.gz",
+          "sha256": "6e1544bc5c48150af572818de80f348bb1d79167d3073bc2197bb77d9a89bcf7",
+          "bytes": 3184069,
+          "program": "cargo-fallow-0.7.0-aarch64-apple-darwin/cargo-fallow",
+          "form": "tar.gz"
+        }
+      }
+    },
+    {
+      "name": "fallow",
+      "version": "3.58.0",
+      "files": {
+        "linux_x64": {
+          "url": "https://github.com/fallow-rs/fallow/releases/download/v3.58.0/fallow-x86_64-unknown-linux-gnu.tar.gz",
+          "sha256": "1d0361d746cf5b5263ec639283595d68c54dccf8fbe47cefba3a3b3faa593f0f",
+          "bytes": 68125655,
+          "program": "fallow",
+          "form": "tar.gz"
+        },
+        "macos_arm64": {
+          "url": "https://github.com/fallow-rs/fallow/releases/download/v3.58.0/fallow-aarch64-apple-darwin.tar.gz",
+          "sha256": "74ac24d84b25b3c03705fd30707a41a1b0690ef1f6a8390379d859c2b48e6f1d",
+          "bytes": 59491982,
+          "program": "fallow",
+          "form": "tar.gz"
+        }
+      }
+    },
+    {
+      "name": "cargo-nextest",
+      "version": "0.9.154",
+      "files": {
+        "linux_x64": {
+          "url": "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.154/cargo-nextest-0.9.154-x86_64-unknown-linux-musl.tar.gz",
+          "sha256": "20e8811cceb5e48aadaec635b5f8429933d358ab701891f2eebb31a8e1c080a1",
+          "bytes": 10001206,
+          "program": "cargo-nextest",
+          "form": "tar.gz"
+        },
+        "macos_arm64": {
+          "url": "https://github.com/nextest-rs/nextest/releases/download/cargo-nextest-0.9.154/cargo-nextest-0.9.154-universal-apple-darwin.tar.gz",
+          "sha256": "0418664e66de28e13d9e2cf8c3e0db947b2f59c6d5133c593538aef4e23f4ca8",
+          "bytes": 17254763,
+          "program": "cargo-nextest",
+          "form": "tar.gz"
+        }
+      }
+    }
+  ],
+  "reportedVersions": [
+    {
+      "name": "bun-quality",
+      "release": "1.4.5-canary.20261204.1",
+      "version": "1.4.6"
+    },
+    {
+      "name": "bun-quality",
+      "release": "1.4.3-canary.20261017.1",
+      "version": "1.4.4"
+    }
+  ]
+}

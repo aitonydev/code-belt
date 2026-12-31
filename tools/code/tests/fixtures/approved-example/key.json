@@ -1,0 +1,108 @@
+{
+  "schema": "carto.fixture-key/1",
+  "made": "by cargo xtask fixture-key from spec.json and the markers in the sources; no tool under test",
+  "positions": "1-based line and column; ASCII files, so a column is a byte and a UTF-16 unit",
+  "unit": "a reference site is one occurrence of an identifier that names the declaration (imports, re-exports and member accesses count; the declaration does not). An alias use is an occurrence of a local name bound to the symbol under another name. A limit site is a string key or a computed name that holds the name.",
+  "files": [
+    "packages/app/src/dynamic.ts",
+    "packages/app/src/legacy.js",
+    "packages/app/src/main.ts",
+    "packages/core/src/cache.ts",
+    "packages/core/src/generated/api.gen.ts",
+    "packages/core/src/index.ts",
+    "packages/core/src/store.test.ts",
+    "packages/core/src/store.ts",
+    "scripts/seed.ts",
+    "tools/report.ts"
+  ],
+  "symbols": [
+    {
+      "id": "M01",
+      "name": "makeStore",
+      "kind": "function",
+      "file": "packages/core/src/store.ts",
+      "construct": "named export; re-export from a barrel; import through a path alias; import under another name and a call through that name; a plain JavaScript file that is type-checked; a generated file; a test file that its project excludes; a project that the root does not reference (tools); a file that no project owns (scripts); the name as an object key; the name in a comment",
+      "declarations": [
+        "packages/core/src/store.ts:12:36"
+      ],
+      "references": [
+        "packages/app/src/dynamic.ts:1:37",
+        "packages/app/src/legacy.js:2:34",
+        "packages/app/src/legacy.js:6:32",
+        "packages/app/src/main.ts:1:35",
+        "packages/app/src/main.ts:4:40",
+        "packages/core/src/generated/api.gen.ts:2:35",
+        "packages/core/src/generated/api.gen.ts:3:61",
+        "packages/core/src/index.ts:1:38",
+        "packages/core/src/store.test.ts:1:36",
+        "packages/core/src/store.test.ts:3:35",
+        "scripts/seed.ts:1:39",
+        "scripts/seed.ts:2:28",
+        "tools/report.ts:1:37",
+        "tools/report.ts:2:54"
+      ],
+      "aliasUses": [
+        "packages/app/src/dynamic.ts:1:50=build",
+        "packages/app/src/dynamic.ts:4:52=build"
+      ],
+      "limitSites": [],
+      "implementations": [],
+      "otherSymbolSameName": [
+        "packages/app/src/dynamic.ts:5:49",
+        "packages/core/src/store.test.ts:5:41"
+      ],
+      "textualOccurrences": 36,
+      "textualFiles": 9,
+      "notReferences": [
+        "packages/app/src/dynamic.ts:1:13",
+        "packages/app/src/dynamic.ts:4:30",
+        "packages/app/src/dynamic.ts:5:30",
+        "packages/app/src/dynamic.ts:5:49",
+        "packages/app/src/legacy.js:2:13",
+        "packages/app/src/legacy.js:6:13",
+        "packages/app/src/main.ts:1:13",
+        "packages/app/src/main.ts:4:20",
+        "packages/core/src/generated/api.gen.ts:2:13",
+        "packages/core/src/generated/api.gen.ts:3:41",
+        "packages/core/src/index.ts:1:20",
+        "packages/core/src/store.test.ts:1:13",
+        "packages/core/src/store.test.ts:3:14",
+        "packages/core/src/store.test.ts:5:26",
+        "packages/core/src/store.test.ts:5:41",
+        "packages/core/src/store.ts:11:5",
+        "packages/core/src/store.ts:12:25",
+        "scripts/seed.ts:1:13",
+        "scripts/seed.ts:2:4",
+        "tools/report.ts:1:13",
+        "tools/report.ts:2:32"
+      ],
+      "referenceFiles": [
+        "packages/app/src/dynamic.ts",
+        "packages/app/src/legacy.js",
+        "packages/app/src/main.ts",
+        "packages/core/src/generated/api.gen.ts",
+        "packages/core/src/index.ts",
+        "packages/core/src/store.test.ts",
+        "scripts/seed.ts",
+        "tools/report.ts"
+      ],
+      "callSites": [
+        "packages/app/src/dynamic.ts:4:52",
+        "packages/app/src/legacy.js:6:32",
+        "packages/app/src/main.ts:4:40",
+        "packages/core/src/generated/api.gen.ts:3:61",
+        "packages/core/src/store.test.ts:3:35",
+        "scripts/seed.ts:2:28",
+        "tools/report.ts:2:54"
+      ]
+    }
+  ],
+  "safeDelete": {
+    "cases": [
+      {
+        "ask": "packages/core/src/store.ts#makeStore",
+        "safe": false
+      }
+    ]
+  }
+}

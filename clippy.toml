@@ -1,0 +1,6 @@
+# A test states its expectation with unwrap, expect, panic and an index: a panic there is the
+# failure that the test reports. Outside tests, the workspace lints of Cargo.toml refuse them.
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+allow-indexing-slicing-in-tests = true

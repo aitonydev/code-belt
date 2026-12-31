@@ -1,0 +1,124 @@
+{
+  "about": "Hand-checked calls and constructors of the construct callee key. Columns and declaration identities were read from the marked sources; no Carto answer generated these expectations.",
+  "runPipeline": [
+    {
+      "at": "packages/core/src/pipeline.ts:10:13",
+      "spelling": "parse",
+      "usage": "call",
+      "names": [
+        "parse"
+      ],
+      "declarations": [
+        "packages/core/src/parse.ts:1:17",
+        "packages/core/src/parse.ts:2:17",
+        "packages/core/src/parse.ts:3:17"
+      ],
+      "alias": null,
+      "external": false
+    },
+    {
+      "at": "packages/core/src/pipeline.ts:10:26",
+      "spelling": "selfOnly",
+      "usage": "call",
+      "names": [
+        "selfOnly"
+      ],
+      "declarations": [
+        "packages/core/src/pipeline.ts:5:17"
+      ],
+      "alias": null,
+      "external": false
+    },
+    {
+      "at": "packages/core/src/pipeline.ts:11:16",
+      "spelling": "identity",
+      "usage": "call",
+      "names": [
+        "identity"
+      ],
+      "declarations": [
+        "packages/core/src/generic.ts:1:17"
+      ],
+      "alias": null,
+      "external": false
+    },
+    {
+      "at": "packages/core/src/pipeline.ts:12:10",
+      "spelling": "greet",
+      "usage": "call",
+      "names": [
+        "greet"
+      ],
+      "declarations": [
+        "packages/core/src/named.ts:2:17"
+      ],
+      "alias": null,
+      "external": false
+    },
+    {
+      "at": "packages/core/src/pipeline.ts:12:16",
+      "spelling": "String",
+      "usage": "call",
+      "names": [],
+      "declarations": [],
+      "alias": null,
+      "external": true
+    }
+  ],
+  "welcome": [
+    {
+      "at": "packages/app/src/use-named.ts:4:10",
+      "spelling": "greet",
+      "usage": "call",
+      "names": [
+        "greet"
+      ],
+      "declarations": [
+        "packages/core/src/named.ts:2:17"
+      ],
+      "alias": null,
+      "external": false
+    },
+    {
+      "at": "packages/app/src/use-named.ts:4:25",
+      "spelling": "salute",
+      "usage": "call",
+      "names": [
+        "greet"
+      ],
+      "declarations": [
+        "packages/core/src/named.ts:2:17"
+      ],
+      "alias": "salute",
+      "external": false
+    }
+  ],
+  "chorus": [
+    {
+      "at": "packages/app/src/use-animal.ts:4:27",
+      "spelling": "Dog",
+      "usage": "construct",
+      "names": [
+        "Dog"
+      ],
+      "declarations": [
+        "packages/core/src/animal.ts:5:14"
+      ],
+      "alias": null,
+      "external": false
+    },
+    {
+      "at": "packages/app/src/use-animal.ts:5:14",
+      "spelling": "speak",
+      "usage": "call",
+      "names": [
+        "Animal.speak"
+      ],
+      "declarations": [
+        "packages/core/src/animal.ts:2:12"
+      ],
+      "alias": null,
+      "external": false
+    }
+  ]
+}

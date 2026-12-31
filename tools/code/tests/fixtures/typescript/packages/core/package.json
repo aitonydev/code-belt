@@ -1,0 +1,5 @@
+{
+  "name": "@fix/core",
+  "private": true,
+  "exports": { ".": "./src/index.ts", "./*": "./src/*.ts" }
+}

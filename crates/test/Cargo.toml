@@ -1,0 +1,30 @@
+[package]
+name = "ait-test"
+version = { workspace = true }
+description = "The test kit of every surface of Code Belt: the comparison of two answers, the checks of a built executable (cli) and of the generated contract files (contract), and the command that writes or checks those files. A dev-dependency only."
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license = "MIT"
+
+# One feature for each surface, so a test pulls in only what it drives. The workspace names this
+# crate without its default features; each test names the surface that it drives.
+[package.metadata.ait]
+layer = "dev"
+
+[features]
+default = ["cli", "contract"]
+cli = ["dep:ait-core"]
+contract = ["dep:ait-core", "ait-core/export"]
+fs = []
+
+[dependencies]
+ait-core = { workspace = true, optional = true }
+serde_json.workspace = true
+tempfile.workspace = true
+
+[dev-dependencies]
+rstest.workspace = true
+
+[lints]
+workspace = true

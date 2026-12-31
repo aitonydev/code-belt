@@ -1,0 +1,158 @@
+[workspace]
+resolver = "3"
+members = ["crates/cli", "crates/core", "crates/process", "crates/release", "crates/test", "tools/code", "tools/code/contract"]
+exclude = ["vendor/specta-effect"]
+
+[workspace.package]
+edition = "2024"
+rust-version = "1.100"
+publish = false
+version = "0.3.0"
+
+# Every outside dependency is named here once, as a version range. Cargo.lock holds the exact
+# versions, and every cargo command uses --locked. An exact pin here would refuse the next crate
+# that needs a newer patch release: the first attempt had 17 duplicate-version warnings from that.
+[workspace.dependencies]
+ait-process = { path = "crates/process" }
+rstest = "0.28.0"
+rusqlite = { version = "=0.44.0", default-features = false, features = ["bundled", "cache"] }
+serde-saphyr = { version = "=3.2.0", default-features = false, features = ["deserialize"] }
+ait-test = { path = "crates/test", default-features = false }
+ait-core = { path = "crates/core" }
+ait-cli = { path = "crates/cli" }
+code-contract = { path = "tools/code/contract" }
+blake3 = "1.8.9"
+clap = { version = "4.6.10", default-features = false, features = ["std", "derive", "help", "usage", "error-context", "suggestions"] }
+flate2 = "1.1.11"
+ignore = "0.4.35"
+leakguard = "1.0.0"
+lsp-server = "0.10.0"
+lsp-types = "0.97.0"
+oxc = { version = "0.165.1", default-features = false, features = ["ast_visit", "semantic"] }
+oxc_resolver = "=11.25.1"
+percent-encoding = "2.3.2"
+ra_ap_syntax = "=0.0.374"
+quick_cache = { version = "1.0.0", default-features = false, features = ["custom-hasher"] }
+rayon = "1.12.0"
+rustix = { version = "1.1.7", features = ["event", "fs", "process"] }
+specta = { version = "=2.0.0-rc.28", features = ["derive", "serde_json"] }
+specta-effect = { version = "=0.0.1", path = "vendor/specta-effect" }
+specta-serde = "=0.0.15"
+specta-typescript = "=0.0.15"
+specta-jsonschema = "=0.0.6"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.154"
+shlex = "=2.0.1"
+similar = { version = "=3.3.0", default-features = false, features = ["std"] }
+thiserror = "=2.0.21"
+sha2 = "0.11.3"
+signal-hook = "0.4.6"
+sqlparser = { version = "=0.64.0", default-features = false, features = ["std", "visitor"] }
+tar = "0.4.46"
+tempfile = "3.27.0"
+ast-grep-core = "=0.51.4"
+ast-grep-config = "=0.51.4"
+tree-sitter = "=0.27.3"
+tree-sitter-bash = "=0.25.1"
+tree-sitter-css = "=0.25.0"
+tree-sitter-go = "=0.25.0"
+tree-sitter-html = "=0.23.2"
+tree-sitter-java = "=0.23.5"
+tree-sitter-javascript = "=0.25.0"
+tree-sitter-json = "=0.24.8"
+tree-sitter-md = { version = "=0.5.4", default-features = false }
+tree-sitter-python = "=0.25.0"
+tree-sitter-ruby = "=0.23.1"
+tree-sitter-rust = "=0.24.2"
+tree-sitter-sequel = "=0.3.13"
+tree-sitter-typescript = "=0.23.2"
+tree-sitter-yaml = "=0.7.2"
+ureq = "3.5.2"
+toml_edit = "=0.25.22"
+wait4 = "0.2.0"
+zip = { version = "9.5.1", default-features = false, features = ["deflate-flate2"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+rust_2018_idioms = { level = "warn", priority = -1 }
+unreachable_pub = "warn"
+unused_qualifications = "warn"
+missing_debug_implementations = "warn"
+
+# The lint gate runs `clippy -D warnings`, so each `warn` here blocks. Clippy's strict group is on,
+# less five lints that are noise for crates that publish nothing; a few experimental lints and the
+# restriction lints that turn a panic, a silent cast or a hidden copy into something seen. The
+# restriction lints that panic are allowed in tests by clippy.toml. A kept exception is an
+# `#[expect(…, reason = "…")]` on the narrowest item; `allow_attributes_without_reason` refuses
+# an allowance with no reason.
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+must_use_candidate = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+# The empty error enums are deliberate contract types.
+empty_enums = "allow"
+# A second version of a crate in the graph is reported by cargo-deny (deny.toml), not by the code.
+multiple_crate_versions = "allow"
+redundant_clone = "warn"
+needless_collect = "warn"
+or_fun_call = "warn"
+use_self = "warn"
+missing_const_for_fn = "warn"
+significant_drop_tightening = "warn"
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+indexing_slicing = "warn"
+as_conversions = "warn"
+clone_on_ref_ptr = "warn"
+rc_buffer = "warn"
+string_add = "warn"
+str_to_string = "warn"
+verbose_file_reads = "warn"
+allow_attributes_without_reason = "warn"
+dbg_macro = "warn"
+todo = "warn"
+unimplemented = "warn"
+
+# Debug information costs link time and disk: a test program was 85 MB, 69 MB of it debug
+# information. Line tables keep file and line in a panic; dependencies need none. For a debugger,
+# build with `--profile debug`, which restores full debug information.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
+
+# The debug `gates` that every end-to-end proof starts hashes about 460 MB of pinned programs per
+# command and builds its contract type definitions at every start. Unoptimised, SHA-256 runs at
+# about 115 MB/s (4.5 s per command, 0.3 s in release) and the start costs 0.18 s (0.04 s
+# optimised), so the crates below are built optimised. Stopgaps: remove the first four when a
+# command hashes only the programs it runs, and the last four when the definitions are built lazily.
+[profile.dev.package.sha2]
+opt-level = 3
+
+[profile.dev.package.digest]
+opt-level = 3
+
+[profile.dev.package.block-buffer]
+opt-level = 3
+
+[profile.dev.package.cpufeatures]
+opt-level = 3
+
+[profile.dev.package.specta]
+opt-level = 3
+
+[profile.dev.package.specta-serde]
+opt-level = 3
+
+[profile.dev.package.ait-core]
+opt-level = 3
+
+[profile.debug]
+debug = true
+
+[profile.debug.package."*"]
+debug = true
+

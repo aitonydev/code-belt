@@ -1,0 +1,86 @@
+[package]
+name = "code-belt"
+version = { workspace = true }
+description = "The Code Belt command line executable."
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+build = "build.rs"
+autotests = false
+license = "MIT"
+
+[package.metadata.ait]
+layer = "tool"
+
+[lib]
+name = "code_internal"
+
+[[bin]]
+name = "code-belt"
+path = "src/bin/code-belt.rs"
+
+[[test]]
+name = "acceptance"
+path = "tests/acceptance/main.rs"
+
+[[test]]
+name = "process"
+path = "tests/process.rs"
+
+[[test]]
+name = "grammar_pins"
+path = "tests/grammar_pins.rs"
+
+[dependencies]
+ait-cli.workspace = true
+ait-core.workspace = true
+code-contract.workspace = true
+clap = { workspace = true, features = ["env"] }
+serde.workspace = true
+serde_json.workspace = true
+shlex.workspace = true
+similar.workspace = true
+ait-process.workspace = true
+ast-grep-core.workspace = true
+ast-grep-config.workspace = true
+blake3.workspace = true
+ignore.workspace = true
+rusqlite.workspace = true
+rustix.workspace = true
+lsp-server.workspace = true
+lsp-types.workspace = true
+oxc.workspace = true
+oxc_resolver.workspace = true
+percent-encoding.workspace = true
+ra_ap_syntax.workspace = true
+quick_cache.workspace = true
+rayon.workspace = true
+serde-saphyr.workspace = true
+sha2.workspace = true
+sqlparser.workspace = true
+tempfile.workspace = true
+toml_edit.workspace = true
+tree-sitter.workspace = true
+tree-sitter-bash.workspace = true
+tree-sitter-css.workspace = true
+tree-sitter-go.workspace = true
+tree-sitter-html.workspace = true
+tree-sitter-java.workspace = true
+tree-sitter-javascript.workspace = true
+tree-sitter-json.workspace = true
+tree-sitter-md.workspace = true
+tree-sitter-python.workspace = true
+tree-sitter-ruby.workspace = true
+tree-sitter-rust.workspace = true
+tree-sitter-sequel.workspace = true
+tree-sitter-typescript.workspace = true
+tree-sitter-yaml.workspace = true
+
+[build-dependencies]
+ait-cli.workspace = true
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+ait-test = { workspace = true, features = ["cli"] }
